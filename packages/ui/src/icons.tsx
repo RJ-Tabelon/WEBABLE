@@ -32,7 +32,7 @@ import { cx } from './internal/cx';
 import { remSize } from './internal/size';
 
 /**
- * The only Lucide icons allowed in the product (design-final §11.2).
+ * The only Lucide icons allowed in the product.
  * Adding one needs a design review. Never add people, eyes, ears, brains, hands,
  * hearts, sparkles, wands, robots or check-badges (§11.4).
  */

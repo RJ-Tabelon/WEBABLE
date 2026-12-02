@@ -62,7 +62,7 @@ function nearestIndex(steps: readonly number[], value: number): number {
 }
 
 /**
- * Slider with mandatory steppers (design-final §7.6). The steppers are the
+ * Slider with mandatory steppers. The steppers are the
  * single-pointer alternative to dragging (WCAG 2.5.7). Keyboard: arrows ±1 step,
  * Page Up/Down ±3, Home/End to the ends.
  */

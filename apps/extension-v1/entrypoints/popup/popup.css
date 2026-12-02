@@ -1,0 +1,615 @@
+/*
+ * Extension popup, Compact density.
+ * Tokens only. The width is a fixed 380 px: WebAble's own text scale still
+ * applies inside, and rows reflow (the 21.24rem container query) rather than
+ * the popup growing. It must not depend on the viewport: Chrome opens a popup
+ * tiny and grows it to the content's width, so a vw-based cap pins the popup at
+ * its initial few pixels. Height is capped at 600 px and only the body between
+ * the fixed header and footer scrolls. Full-bleed hairlines belong to the
+ * header and footer only; body rules sit on the content column.
+ */
+
+html {
+  inline-size: var(--w-popup);
+  max-block-size: var(--h-popup-max);
+}
+
+body {
+  min-block-size: 0;
+  inline-size: 100%;
+}
+
+#root {
+  display: contents;
+}
+
+.pp {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: var(--h-popup-max);
+  /* The body's enter shift never adds a scrollbar at the height cap. */
+  overflow-y: clip;
+}
+
+/* ---------------------------------------------------------------- header */
+.pp-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--popup-header-h);
+  padding-inline: var(--popup-pad) calc(var(--popup-pad) - var(--space-1));
+  border-block-end: var(--bw-hair) solid var(--line);
+  background: var(--canvas);
+}
+
+.pp-wordmark {
+  font-size: var(--text-title);
+}
+
+.pp[data-sub] .pp-header {
+  padding-inline-start: calc(var(--popup-pad) - var(--space-3));
+}
+
+/* ---------------------------------------------------------------- body */
+.pp-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: var(--popup-pad) var(--popup-pad) var(--space-6);
+  scrollbar-width: thin;
+}
+
+.pp-loading {
+  min-block-size: 7.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion='reduce']) .pp-body[data-enter] {
+    animation: pp-enter var(--dur-3) var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-body[data-enter] {
+    animation: pp-fade 100ms linear both;
+  }
+}
+:root[data-wa-motion='reduce'] .pp-body[data-enter] {
+  animation: pp-fade 100ms linear both;
+}
+
+@keyframes pp-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--shift-2);
+  }
+}
+@keyframes pp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- state block */
+.pp-state {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-end: var(--space-4);
+}
+.pp-state:not(:last-child) {
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+/* What changed opens with its own index rule: one line, not two. */
+.pp-state:has(+ .pp-changes > .wa-index-rule) {
+  border-block-end: 0;
+}
+.pp-state:has(> .pp-site-switch:last-child) {
+  padding-block-end: 0;
+}
+
+.pp-domain {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.pp-state__title {
+  margin-block-start: var(--space-0-5);
+}
+
+.pp-sentence {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+}
+
+.pp-state > .wa-btn,
+.pp-state > .pp-site-switch {
+  margin-block-start: var(--space-3);
+}
+.pp-state > .wa-btn + .pp-site-switch {
+  margin-block-start: var(--space-2);
+}
+.pp-state > .pp-inline-action {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+.pp-state > .pp-note {
+  margin-block-start: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- sections */
+.pp-section {
+  padding-block-start: var(--space-4);
+}
+
+.pp-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--control-md);
+  margin-block-start: 0.625rem;
+  margin-inline-end: calc(-1 * var(--space-4));
+}
+
+.pp-eyebrow {
+  margin: 0;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+.pp-eyebrow:focus {
+  outline: none;
+}
+.pp-eyebrow:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.pp-quick {
+  display: grid;
+  gap: 0;
+}
+.pp-quick > .pp-eyebrow {
+  margin-block-end: var(--space-1);
+}
+.pp-tune {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.pp-offer {
+  padding-block-start: var(--space-4);
+}
+
+/* Show on page, while on: a tonal fill and a line, not just a state word. */
+.pp .wa-btn--ghost[aria-pressed='true'] {
+  background: var(--surface-tonal);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* ---------------------------------------------------------------- change rows */
+.pp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-block-size: var(--row-min);
+  padding-block: var(--space-1);
+}
+.pp-row + .pp-row {
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.pp-row__label {
+  justify-self: start;
+  min-block-size: var(--target-min);
+  margin-inline-start: calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-2);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition: background-color var(--dur-1) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp-row__label:hover {
+    background: var(--surface-hover);
+  }
+}
+.pp-row__label:active {
+  background: var(--surface-press);
+}
+
+.pp-row__value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-inline-size: 0;
+}
+
+.pp-row__source {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.pp-row__undo {
+  margin-inline-end: calc(-1 * var(--space-4));
+}
+
+/* Below 340 px of popup width (browser zoom), the value moves under its label. */
+@container (max-width: 21.24rem) {
+  .pp-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label undo'
+      'value undo';
+    row-gap: 0;
+  }
+  .pp-row__label {
+    grid-area: label;
+  }
+  .pp-row__value {
+    grid-area: value;
+    padding-block-end: var(--space-2);
+  }
+  .pp-row__undo {
+    grid-area: undo;
+  }
+  .pp-confirm__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A change WebAble's checks put back: neutral, never "needs attention". */
+.pp-undone,
+.pp-reason {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+.pp-undone + .pp-undone,
+.pp-undone + .pp-reason,
+.pp-reason + .pp-reason,
+.pp-undone + .pp-rows,
+.pp-reason + .pp-rows {
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.pp-undone__glyph {
+  display: grid;
+  place-items: center;
+  block-size: calc(var(--text-label) * var(--leading-label));
+  color: var(--ink-2);
+}
+
+.pp-undone__title,
+.pp-reason__title {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+
+.pp-undone__detail,
+.pp-reason__meta {
+  margin-block-start: var(--space-0-5);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.pp-why {
+  margin-block-start: var(--space-1);
+  border-block: 0;
+}
+/* "Why?" is a quiet, compact disclosure inside the row, not a full-width section row. */
+.pp-why .wa-disclosure__trigger {
+  inline-size: auto;
+  min-block-size: var(--target-min);
+  padding-block: var(--space-1);
+  font-size: var(--text-meta);
+  color: var(--ink);
+}
+.pp-why .wa-disclosure__inner {
+  padding-block: 0 var(--space-2);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+}
+
+.pp-reason {
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-2);
+}
+.pp-reason:focus {
+  outline: none;
+}
+.pp-reason:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.pp-reason__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--control-md);
+}
+.pp-reason__redo {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--space-4));
+}
+.pp-reason__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+.pp-reason__title .wa-icon {
+  color: var(--ink-2);
+}
+.pp-reason__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+/* Page zoom is the whole page: its label is text, not a "show on page" button. */
+.pp-row__label--static {
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp-row__label--static:hover {
+    background: transparent;
+  }
+}
+.pp-row__label--static:active {
+  background: transparent;
+}
+.pp-row__label--static:focus {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- notice */
+/* The one-time v2 notice: a tonal note beside its 44 px ✕. */
+.pp-notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-1);
+  margin-block-start: var(--space-4);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3) var(--space-1);
+  border-radius: var(--radius-2);
+  background: var(--surface-tonal);
+}
+.pp-notice__text {
+  padding-block: var(--space-2);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- fit view */
+.pp-fitview {
+  display: grid;
+}
+.pp-fitview__live {
+  display: grid;
+}
+.pp-fitview__live > .pp-note {
+  padding-block: var(--space-1) var(--space-2);
+}
+.pp-fitview__live:first-child > .pp-note {
+  padding-block-start: 0;
+}
+.pp-fitview__better {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--row-min);
+}
+.pp-fitview__ready {
+  min-inline-size: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+}
+.pp-fitview__consent {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  padding-block-start: var(--space-2);
+}
+.pp-fitview__consent > .wa-btn {
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+
+/* ---------------------------------------------------------------- adjust */
+.pp-adjust {
+  padding-block-start: var(--space-3);
+}
+/* Two disclosure rows in a row share one hairline. */
+.pp-changes:has(> .wa-disclosure) + .pp-adjust {
+  padding-block-start: 0;
+}
+.pp-changes:has(> .wa-disclosure) + .pp-adjust > .wa-disclosure {
+  border-block-start: 0;
+}
+.pp-state + .pp-adjust {
+  padding-block-start: var(--space-4);
+}
+.pp-adjust__controls {
+  display: grid;
+  gap: var(--space-6);
+  padding-block-start: var(--space-2);
+}
+.pp-adjust__switches {
+  display: grid;
+}
+
+/* ---------------------------------------------------------------- notes */
+.pp-notes {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-start: var(--space-4);
+}
+
+.pp-note {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.pp-access {
+  justify-items: start;
+}
+
+/* ---------------------------------------------------------------- sub-views */
+.pp-sub {
+  display: grid;
+  gap: var(--space-4);
+}
+.pp-sub > .pp-sub__title + .pp-note {
+  margin-block-start: calc(-1 * var(--space-3));
+}
+
+.pp-sub__title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-title);
+  letter-spacing: var(--track-text);
+}
+.pp-sub__title:focus {
+  outline: none;
+}
+
+.pp-sent__lines {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-2) var(--space-1);
+  color: var(--ink);
+}
+.pp-sent__key {
+  font-weight: var(--weight-medium);
+}
+
+.pp-payload {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-2);
+  background: var(--surface-tonal);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: var(--weight-mono);
+  line-height: var(--leading-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
+
+.pp-sent__more {
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+
+.pp-field {
+  display: grid;
+  gap: var(--space-2);
+}
+.pp-field__label {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+}
+
+.pp-settings__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+
+.pp-settings__account {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block: var(--bw-hair) solid var(--line);
+}
+
+.pp-settings__danger {
+  padding-block-start: var(--space-2);
+}
+
+.pp-confirm {
+  display: grid;
+  gap: var(--space-2);
+}
+.pp-confirm:focus {
+  outline: none;
+}
+.pp-confirm__q {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+}
+.pp-confirm__q:focus {
+  outline: none;
+}
+.pp-confirm__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- footer */
+.pp-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--popup-footer-h);
+  padding-inline: calc(var(--popup-pad) - var(--space-4));
+  border-block-start: var(--bw-hair) solid var(--line);
+  background: var(--canvas);
+}
+.pp-footer__start,
+.pp-footer__end {
+  display: flex;
+  min-inline-size: 0;
+}

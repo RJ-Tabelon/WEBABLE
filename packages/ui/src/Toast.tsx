@@ -58,7 +58,7 @@ export interface ToastProps extends Omit<
 }
 
 /**
- * One toast (design-final §7.14): inverse surface, radius 12, the "applied" check,
+ * One toast: inverse surface, radius 12, the "applied" check,
  * an optional action pill and a close button. It never takes focus.
  */
 export function Toast({

@@ -1,0 +1,663 @@
+/*
+ * The sample page ("news.example.com") drawn on the website. It depicts someone
+ * else's page, so it has its own palette and system fonts and lives entirely in
+ * the `ws-sample` scope. Sizes are CSS px on purpose: the fit marks state px
+ * values, and they must be true. The fit arrives as --s-* custom properties.
+ */
+
+.ws-sample {
+  --s-bg: #ffffff;
+  --s-ink: #151515;
+  --s-text: #555555;
+  --s-muted: #767676;
+  --s-rule: #e7e5e0;
+  --s-brand: #7a1f2b;
+  --s-promo: #fbecb8;
+  --s-promo-ink: #3b2d00;
+  --s-badge: #b3132b;
+  --s-floor: 0px;
+  --s-lh: 1.4;
+  --s-hit: 24px;
+  --s-gap: 20px;
+  --s-rail: 1;
+  --s-serif: Georgia, 'Times New Roman', Times, serif;
+  --s-sans: Arial, Helvetica, 'Liberation Sans', sans-serif;
+
+  container: ws-sample / inline-size;
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--s-bg);
+  color: var(--s-text);
+  font-family: var(--s-sans);
+  font-size: max(13px, var(--s-floor));
+  line-height: var(--s-lh);
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
+  text-align: start;
+  cursor: default;
+}
+
+:where(.ws-sample) :where(p, ol) {
+  margin: 0;
+}
+
+.ws-sample__page {
+  min-inline-size: 0;
+}
+
+/* ---------- Site header ---------- */
+
+.ws-sample__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px 20px;
+  border-block-end: 1px solid var(--s-rule);
+}
+
+.ws-sample__brand {
+  margin-inline-end: auto;
+  color: var(--s-brand);
+  font-family: var(--s-serif);
+  font-size: max(18px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.ws-sample__nav {
+  display: none;
+  gap: 14px;
+  color: #333333;
+  font-size: max(12px, var(--s-floor));
+  line-height: 1.2;
+}
+
+.ws-sample__subscribe {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: var(--s-brand);
+  color: #ffffff;
+  font-size: max(11px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@container ws-sample (min-width: 520px) {
+  .ws-sample__nav {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Promo strip: three things that move on their own ---------- */
+
+.ws-sample__promo {
+  position: relative;
+  padding: 8px 20px;
+  background: var(--s-promo);
+  color: var(--s-promo-ink);
+  font-size: max(12px, var(--s-floor));
+  line-height: 1.4;
+}
+
+.ws-sample__promo-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.ws-sample__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--s-badge);
+  color: #ffffff;
+  font-size: max(10px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ws-sample__badge-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.ws-sample__carousel {
+  display: inline-block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: 1.4em;
+  overflow: hidden;
+  font-weight: 700;
+}
+
+.ws-sample__slides {
+  display: flex;
+  flex-direction: column;
+}
+
+/* On a narrow page a slide ends in an ellipsis, as the site's own CSS would. */
+.ws-sample__slides > span {
+  display: block;
+  block-size: 1.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-sample__countdown {
+  display: inline-flex;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-sample__digit {
+  display: inline-block;
+  block-size: 1.4em;
+  overflow: hidden;
+}
+
+.ws-sample__digits {
+  display: block;
+  inline-size: 1ch;
+  word-break: break-all;
+  line-height: 1.4em;
+}
+
+/*
+ * The moving parts run for under 5 seconds each time the page is shown as the site
+ * made it (WCAG 2.2.2), and never under reduced motion or when a fit calms motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample:not([data-calm])
+    .ws-sample__slides {
+    animation: ws-sample-carousel 4.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample:not([data-calm])
+    .ws-sample__badge-dot {
+    animation: ws-sample-pulse 1.2s ease-in-out 4;
+  }
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample:not([data-calm])
+    .ws-sample__digits {
+    animation: ws-sample-tick 5s steps(5, end) both;
+  }
+}
+
+@keyframes ws-sample-carousel {
+  0%,
+  28% {
+    transform: translateY(0);
+  }
+  33%,
+  61% {
+    transform: translateY(-1.4em);
+  }
+  66%,
+  94% {
+    transform: translateY(-2.8em);
+  }
+  100% {
+    transform: translateY(-4.2em);
+  }
+}
+
+@keyframes ws-sample-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes ws-sample-tick {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-7em);
+  }
+}
+
+/* ---------- Body: article and side column ---------- */
+
+.ws-sample__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 28px;
+  padding: 0 20px 24px;
+}
+
+@container ws-sample (min-width: 520px) {
+  .ws-sample__body {
+    grid-template-columns: minmax(0, 1fr) 11.5rem;
+  }
+}
+
+.ws-sample__main {
+  min-inline-size: 0;
+  padding-block-start: 22px;
+}
+
+.ws-sample__kicker {
+  color: var(--s-brand);
+  font-size: max(11px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ws-sample__headline {
+  margin-block: 6px 8px;
+  color: var(--s-ink);
+  font-family: var(--s-serif);
+  font-size: max(24px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ws-sample__byline {
+  color: var(--s-muted);
+  font-size: max(12px, var(--s-floor));
+  line-height: 1.4;
+}
+
+.ws-sample__tools {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-gap);
+  margin-block-start: 18px;
+}
+
+.ws-sample__icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 1px solid #cfcfcf;
+  border-radius: 50%;
+  color: #4a4a4a;
+}
+
+.ws-sample__icon svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/*
+ * Ghost and fit pair: the original 24 px bounds as a 1 px dashed
+ * ink line, the grown hit area as a 2 px fern line over a 6% fill. Both carry a 1 px
+ * white casing so they read on any page colour. The visible button never moves.
+ */
+.ws-sample[data-hits] .ws-sample__icon::before,
+.ws-sample[data-hits] .ws-sample__icon::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.ws-sample[data-hits] .ws-sample__icon::before {
+  inset: -1px;
+  border: 1px dashed #1a1a17;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+
+.ws-sample[data-hits] .ws-sample__icon::after {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--s-hit);
+  block-size: var(--s-hit);
+  translate: -50% -50%;
+  border: 2px solid var(--inpage-accent);
+  background: rgb(45 106 62 / 0.06);
+  box-shadow:
+    0 0 0 1px #ffffff,
+    inset 0 0 0 1px #ffffff;
+}
+
+.ws-sample__copy {
+  position: relative;
+  margin-block-start: 24px;
+  max-inline-size: 38em;
+}
+
+.ws-sample__copy p {
+  margin-block-end: 0.85em;
+  color: var(--s-text);
+  font-size: max(13px, var(--s-floor));
+  line-height: var(--s-lh);
+}
+
+.ws-sample__rail {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-inline-size: 0;
+  gap: 12px;
+  padding-block-start: 28px;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--s-rule);
+  opacity: var(--s-rail);
+}
+
+@container ws-sample (min-width: 520px) {
+  .ws-sample__rail {
+    display: grid;
+  }
+}
+
+/* A softened column comes back at once on hover (never animated on the page). */
+.ws-sample[data-rail] .ws-sample__rail:hover {
+  opacity: 1;
+}
+
+.ws-sample__rail-head {
+  color: var(--s-ink);
+  font-size: max(11px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ws-sample__list {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.2em;
+  color: #333333;
+  font-size: max(12px, var(--s-floor));
+  line-height: 1.3;
+}
+
+.ws-sample__list li::marker {
+  color: var(--s-brand);
+  font-weight: 700;
+}
+
+.ws-sample__ad {
+  display: grid;
+  place-items: start;
+  block-size: 108px;
+  padding: 6px 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f1f0ec 0 8px,
+    #f8f7f4 8px 16px
+  );
+  color: var(--s-muted);
+  font-size: max(10px, var(--s-floor));
+  line-height: 1.3;
+}
+
+.ws-sample__signup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ws-sample__input {
+  flex: 1 1 6em;
+  inline-size: 0;
+  min-inline-size: 0;
+  padding: 3px 6px;
+  border: 1px solid #cfcfcf;
+  color: var(--s-muted);
+  font-size: max(11px, var(--s-floor));
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ws-sample__go {
+  padding: 3px 7px;
+  background: #333333;
+  color: #ffffff;
+  font-size: max(11px, var(--s-floor));
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Focus view: everything except the article is softened. */
+.ws-sample[data-focus] :is(.ws-sample__top, .ws-sample__promo) {
+  opacity: 0.5;
+}
+.ws-sample[data-focus] .ws-sample__rail {
+  opacity: min(var(--s-rail), 0.5);
+}
+
+/* ---------- Crop: the top of the article (the fits row) ---------- */
+
+/*
+ * A crop of the article column: the masthead, headline, icon row and the first
+ * lines of the first paragraph. The nav and the Subscribe button sit over the side
+ * column on the real page, so they are outside the crop. The paragraph is cut on a
+ * line boundary (whole lines only) and the page's own bottom padding follows, so
+ * the crop always ends on whitespace, never through a glyph.
+ */
+.ws-sample[data-crop] .ws-sample__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ws-sample[data-crop] :is(.ws-sample__nav, .ws-sample__subscribe) {
+  display: none;
+}
+.ws-sample[data-crop] .ws-sample__copy p {
+  max-block-size: calc(3 * 1lh);
+  margin-block-end: 0;
+  overflow: hidden;
+}
+
+/* ---------- Fit marks: an overlay drawn from measured rects ---------- */
+
+/*
+ * The marks never take part in the page's layout: the overlay covers the sample,
+ * ignores the pointer and is hidden from assistive technology (the sample's own
+ * description carries the values). Positions come from SampleMarks.
+ */
+.ws-sample__marks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ws-marks__rule,
+.ws-marks__plate {
+  position: absolute;
+}
+
+.ws-marks__rule {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+/* Draw order: motion, then targets, then text. SampleMarks places each plate from
+   its measured size, so none needs a transform. */
+.ws-marks__plate--text {
+  --ws-mark-delay: 240ms;
+}
+.ws-marks__plate--targets {
+  --ws-mark-delay: 120ms;
+}
+.ws-marks__plate--motion {
+  --ws-mark-delay: 0ms;
+}
+.ws-marks__rule--text {
+  --ws-mark-delay: 240ms;
+}
+.ws-marks__rule--motion {
+  --ws-mark-delay: 0ms;
+}
+
+/* The one showpiece: a 600 ms draw, once per session, never under reduced motion.
+   Lines draw first, then their plates fade in over 100 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample__marks[data-mode='draw']
+    .ws-marks__rule
+    line {
+    stroke-dasharray: 1 1;
+    animation: ws-draw calc(var(--dur-draw) * 0.7) var(--ease)
+      calc(var(--ws-mark-delay, 0ms) + var(--dur-draw) * 0.15) both;
+  }
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample__marks[data-mode='draw']
+    .ws-marks__rule
+    line.ws-marks__tick--a {
+    animation-duration: calc(var(--dur-draw) * 0.15);
+    animation-delay: var(--ws-mark-delay, 0ms);
+  }
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample__marks[data-mode='draw']
+    .ws-marks__rule
+    line.ws-marks__tick--b {
+    animation-duration: calc(var(--dur-draw) * 0.15);
+    animation-delay: calc(var(--ws-mark-delay, 0ms) + var(--dur-draw) * 0.85);
+  }
+  :root:not([data-wa-motion='reduce'])
+    .ws-sample__marks[data-mode='draw']
+    .ws-marks__plate {
+    animation: wa-fade-in 100ms linear
+      calc(var(--ws-mark-delay, 0ms) + var(--dur-draw)) both;
+  }
+}
+
+@keyframes ws-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Forced colours: keep the picture legible ---------- */
+
+@media (forced-colors: active) {
+  .ws-sample {
+    forced-color-adjust: none;
+  }
+}
+
+/* ---------- Product card (the verifier story) ---------- */
+
+/*
+ * A crop of a shop's product card: title, description and price row. White, as
+ * the shop made it, with a 1 px hairline where it meets WebAble's canvas. Its width
+ * is capped so the description wraps to three lines, as it does on the shop.
+ */
+.ws-card {
+  inline-size: 100%;
+  max-inline-size: 17.5rem;
+  border: var(--bw-hair) solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #555555;
+  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  text-align: start;
+}
+
+:where(.ws-card) :where(p) {
+  margin: 0;
+}
+
+.ws-card__info {
+  padding: 16px;
+}
+
+.ws-card__title {
+  color: #151515;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The site gives the description a fixed height: three lines at its own spacing. */
+.ws-card__desc {
+  block-size: 59px;
+  margin-block-start: 6px;
+}
+
+.ws-card__desc p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ws-card[data-tried] .ws-card__desc p {
+  line-height: 2;
+}
+
+.ws-card__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.ws-card__price {
+  color: #151515;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ws-card__button {
+  padding: 9px 14px;
+  border-radius: 4px;
+  background: #151515;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Where the verifier found text over the price and the button. */
+.ws-card__overlap {
+  position: absolute;
+  inset: -6px;
+  border: 1px dashed #1a1a17;
+  box-shadow:
+    0 0 0 1px #ffffff,
+    inset 0 0 0 1px #ffffff;
+  pointer-events: none;
+}
+
+/* Its label is a fit-mark plate on WebAble's canvas, just below the card. */
+.ws-card__overlap-label {
+  position: absolute;
+  /* The box's bottom edge, through the card's 16 px padding and edge, then 8 px. */
+  inset-block-start: calc(100% + 16px + 1px - 6px + var(--space-2));
+  inset-inline-start: -1px;
+}

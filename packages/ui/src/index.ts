@@ -1,5 +1,5 @@
 /**
- * @webable/ui — the WebAble component library ("Made to Measure", design-final.md).
+ * @webable/ui — the WebAble component library ("Made to Measure").
  *
  * Import the styles once per surface, after the tokens:
  *   import '@webable/tokens/fonts.css';   // not in the in-page layer
@@ -23,10 +23,12 @@ export {
 export {
   CheckGlyph,
   FitArrow,
+  LogoMark,
   Mark,
   StatusShape,
   type CheckGlyphProps,
   type FitArrowProps,
+  type LogoMarkProps,
   type MarkProps,
   type StatusShapeProps,
   type StatusState,

@@ -1,0 +1,1858 @@
+/*
+ * Tune: the calibration flow (Task density).
+ *
+ * Structure
+ * - One purpose per screen: heading, one line, the stage, then 64 px task
+ *   controls 16 px apart. Screens change in 0 ms; nothing here animates a
+ *   screen in or out.
+ * - The screen fills the main column and the stage takes the height left
+ *   between the heading and the answers (160 to 360 px), so the answers are in
+ *   view without scrolling at any text scale: scrolling to answer would count
+ *   as reading time. Stimuli are sized to fit the stage they are given.
+ * - The stage is a fixed white field (#FFFFFF, stimuli #111111) in both themes.
+ *   Its subtree pins light tokens (data-theme="light" in primitives.tsx) and all
+ *   of its geometry is in CSS px, so neither the theme nor the person's --wa-*
+ *   settings ever change a stimulus. Reading stimuli are set in bundled Noto
+ *   Sans 400 (loaded by the stage module, shared/primitives.tsx).
+ * - Mock pages, sample pages and thumbnails are pictures of other people's pages:
+ *   fixed greyscale colours and a generic system face, never WebAble's tokens.
+ * - Motion exists only on the Focus "moving" trials, only under
+ *   prefers-reduced-motion: no-preference, never above 3 Hz and never flashing.
+ */
+
+/* ======================================================================
+   The screen fills the task column
+   ====================================================================== */
+
+/* Tune's main column is a flex column so the screen can take its full height
+   (the shell pins the bars and scrolls main, or lets the page flow). */
+.wa-task__main:has(> .wa-task__column > .tn-screen) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.wa-task__column:has(> .tn-screen) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* The screen is the containing block for everything absolutely placed in it
+   (visually hidden text included), so nothing escapes a scrolling main and
+   lengthens the document. */
+.tn-screen {
+  container: tn-screen / inline-size;
+  position: relative;
+  --tn-page-font:
+    'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif;
+  --tn-gap: var(--space-6);
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--tn-gap);
+  min-block-size: 100%;
+}
+/* Clicking inside the screen keeps focus in it (for the task keys); it is not
+   a control, so it draws no ring. */
+.tn-screen:focus {
+  outline: none;
+}
+
+/* Screens that wrap their parts in one element lay them out the same way. */
+.tn-intro,
+.tn-rest,
+.tn-fit,
+.tn-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tn-gap);
+}
+
+/* ======================================================================
+   Heading, deck, lead, meta
+   ====================================================================== */
+
+.tn-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The index-rule tick: a 24 px ink segment before the label. */
+.tn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+.tn-eyebrow::before {
+  content: '';
+  inline-size: 24px;
+  block-size: 2px;
+  background: var(--ink);
+}
+
+.tn-title {
+  max-inline-size: 22ch;
+  font-size: var(--text-h1);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--track-h1);
+  color: var(--ink);
+  text-wrap: balance;
+  scroll-margin-block-start: var(--space-16);
+}
+/* Screens with a stage give the room to the stage: 16 px between the parts
+   (a little more at a large text size), and the heading is
+   an h2 size. */
+.tn-screen:has(.tn-stage) {
+  --tn-gap: max(16px, var(--space-3));
+}
+.tn-screen:has(.tn-stage) .tn-title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--track-h2);
+}
+/* The heading takes focus on every screen change; it is not a control. */
+.tn-title:focus,
+.tn-goal:focus,
+.tn-findbar__prompt:focus {
+  outline: none;
+}
+
+/* The deck sits close under the heading (one idea, one line). */
+.tn-head + .tn-deck,
+.tn-head + .tn-lead,
+.tn-head + .tn-goal {
+  margin-block-start: calc(var(--space-3) - var(--tn-gap));
+}
+
+.tn-deck {
+  max-inline-size: 38rem;
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.tn-lead {
+  max-inline-size: 34rem;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.tn-meta {
+  max-inline-size: 38rem;
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.tn-goal__question {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+/* One fit value with its label: "Text size  16 → 20 px". */
+.tn-fitline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.tn-fitline__label {
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+/* A value as the site made it (a preview's Original side): ink, no arrow. */
+.tn-fitline__plain {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: var(--weight-mono);
+  line-height: var(--leading-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.tn-fitline__plain .wa-fit-unit {
+  margin-inline-start: 0.15em;
+  font-family: var(--font-sans);
+}
+
+/* ======================================================================
+   Intro
+   ====================================================================== */
+
+.tn-intro {
+  --tn-gap: var(--space-10);
+}
+
+.tn-intro__top {
+  --tn-gap: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tn-gap);
+}
+.tn-intro__top > .tn-meta {
+  margin-block-start: var(--space-1);
+}
+
+/* The three parts, drawn as the ruler's sections: a hairline with a 12 px tick.
+   On the intro this list is the ruler (the top bar has none). */
+.tn-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tn-part;
+}
+
+.tn-parts > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) 0 0;
+  border-block-start: var(--bw-hair) solid var(--line-strong);
+  counter-increment: tn-part;
+}
+.tn-parts > li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 12px;
+  background: var(--ink);
+}
+
+.tn-parts__name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+.tn-parts__name::before {
+  content: counter(tn-part);
+  margin-inline-end: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: var(--weight-mono);
+  color: var(--ink-3);
+}
+
+.tn-parts__what {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.tn-intro__setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.tn-intro__assistive {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* ======================================================================
+   The stage
+   ====================================================================== */
+
+.tn-stage {
+  position: relative;
+  display: block;
+  /* The stage takes the height the screen leaves it: 160 to 360 px. Stimuli
+     are sized to fit it, so the answers below stay in view. Pointing fields
+     and mock pages set their own exact height. */
+  flex: 1 1 0;
+  min-block-size: 160px;
+  max-block-size: 360px;
+  padding: 32px;
+  border: 1px solid #e0dfd8;
+  border-radius: 12px;
+  background: var(--stage);
+  color: var(--stimulus);
+  /* Stimuli are text on white; let nothing inherit WebAble's reading tweaks. */
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  word-spacing: 0;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tn-stage {
+    border-color: #85847b;
+  }
+}
+:root[data-theme='dark'] .tn-stage {
+  border-color: #85847b;
+}
+
+.tn-stage--center {
+  display: grid;
+  /* A definite track, so stimuli can size against the stage width. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+/* "Make this comfortable": the paragraph is centred and the stage grows only
+   downward when it outgrows the space (the controls above never move). */
+.tn-stage--comfort {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(96px, auto);
+  align-content: center;
+  min-block-size: min-content;
+}
+
+/* One word ("Which word is it?"): a shorter stage is enough, so the five
+   answers below it stay in view on short windows too. */
+.tn-stage--word {
+  min-block-size: 120px;
+  padding-block: 16px;
+}
+
+.tn-stage--bleed {
+  padding: 0;
+}
+
+/* A mock page is a page: its own height, clipped to the stage's corners. The
+   find bar stays in view while the page scrolls under it. */
+.tn-stage--page {
+  flex: none;
+  min-block-size: 0;
+  max-block-size: none;
+  padding: 0;
+  overflow: clip;
+}
+
+.tn-stage--text {
+  padding: 0;
+}
+
+.tn-stimulus {
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.tn-stimulus-text {
+  margin: 0;
+  max-inline-size: 100%;
+  font-weight: 400;
+  color: var(--stimulus);
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+.tn-stimulus-text--box {
+  text-align: start;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.tn-stimulus-word {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Light and dark sentences are both drawn inside the white stage. */
+.tn-polarity-box {
+  /* The text box keeps its measured width; the padding sits outside it, and
+     never pushes past the stage on narrow screens. */
+  box-sizing: content-box;
+  max-inline-size: calc(100% - 40px);
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.tn-polarity-box--light {
+  background: #ffffff;
+  color: #111111;
+}
+.tn-polarity-box--dark {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* The light and dark answers carry a small sample of what they mean. */
+.tn-swatch {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 32px;
+  border: 1px solid #c9c8c0;
+  border-radius: 6px;
+  font-family: 'Noto Sans', Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+.tn-swatch--light {
+  background: #ffffff;
+  color: #111111;
+}
+.tn-swatch--dark {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ======================================================================
+   Controls around the stage: 64 px, 16 px apart
+   ====================================================================== */
+
+.tn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tn-controls__pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ======================================================================
+   Answers
+   ====================================================================== */
+
+/* 16 px between answers, a little more at a large text
+   size. */
+.tn-responses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(16px, var(--space-3));
+}
+.tn-responses > .tn-response {
+  flex: 1 1 10rem;
+}
+
+.tn-responses--grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Answers in two rows (four words, then "I can't see a word"), one block. */
+.tn-answers {
+  display: flex;
+  flex-direction: column;
+  gap: max(16px, var(--space-3));
+}
+
+/* "True   T": the label and its key, as on a keycap legend. */
+.tn-response.wa-btn {
+  padding-inline: var(--space-6) var(--space-4);
+}
+.tn-response > .wa-btn__label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.tn-response .tn-response__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.tn-keyhint {
+  display: inline-flex;
+  flex: none;
+}
+
+.tn-response__kbd.wa-kbd,
+.tn-keyhint .wa-kbd {
+  min-inline-size: 1.75rem;
+  padding-inline: 0.4rem;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.wa-btn--primary .tn-keyhint .wa-kbd {
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* The idle note and hints never move the controls. */
+.tn-controls .wa-btn,
+.tn-responses .wa-btn {
+  white-space: nowrap;
+}
+
+/* ======================================================================
+   Options as 64 px chips (native radios and checkboxes)
+   ====================================================================== */
+
+.tn-options {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tn-options__legend {
+  display: block;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+
+.tn-options__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.tn-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: max(var(--control-task), var(--target-min));
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-5);
+  border: var(--bw-control) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: var(--leading-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease);
+}
+
+/* The native input covers the chip: it keeps keyboard, name and state. */
+.tn-option__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border-radius: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tn-option:has(.tn-option__input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.tn-option__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  border: var(--bw-strong) solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--on-action);
+  pointer-events: none;
+  transition:
+    background-color var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
+}
+.tn-option--check .tn-option__mark {
+  border-radius: var(--radius-1);
+}
+
+.tn-option__text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+
+.tn-option__label {
+  font-weight: var(--weight-medium);
+}
+
+.tn-option__hint {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.tn-option[data-selected] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--surface-raised);
+}
+.tn-option[data-selected] .tn-option__mark {
+  border-color: var(--ink);
+}
+/* Radios: a 10 px ink dot in the 22 px ring. Checkboxes keep the check. */
+.tn-option:not(.tn-option--check)[data-selected] .tn-option__mark::after {
+  content: '';
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.tn-option--check[data-selected] .tn-option__mark {
+  border-color: var(--action);
+  background: var(--action);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tn-option:not([data-selected]):hover {
+    background: var(--surface-hover);
+  }
+}
+
+.tn-option:active {
+  background: var(--surface-press);
+}
+
+.tn-options--stacked .tn-options__list {
+  flex-direction: column;
+}
+.tn-options--stacked .tn-option {
+  inline-size: 100%;
+}
+
+.tn-options--inset {
+  padding-inline-start: var(--space-8);
+  border-inline-start: var(--bw-hair) solid var(--line);
+}
+.tn-options--inset .tn-options__legend {
+  font-size: var(--text-ui);
+}
+
+/* ======================================================================
+   The five-step preference scale: 64 px circles on a hairline
+   ====================================================================== */
+
+.tn-scale {
+  container: tn-scale / inline-size;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tn-scale__steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* The hairline the steps sit on, from the first centre to the last. */
+.tn-scale__steps::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: min(2rem, 10%);
+  border-block-start: 1px solid var(--line-strong);
+}
+
+.tn-scale__step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 var(--control-task);
+  min-inline-size: var(--target-min);
+  aspect-ratio: 1;
+  border: var(--bw-strong) solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--canvas);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+.tn-scale__step::after {
+  content: '';
+  inline-size: 37.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tn-scale__step[data-selected] {
+  border-color: var(--ink);
+}
+.tn-scale__step[data-selected]::after {
+  background: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tn-scale__step:not([data-selected]):hover {
+    background: var(--surface-hover);
+  }
+}
+.tn-scale__step:active {
+  background: var(--surface-press);
+}
+.tn-scale__step:has(.tn-scale__input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The native radio covers the circle: keyboard, name and state stay native. */
+.tn-scale__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border-radius: 50%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Words at the ends and the centre only; each radio carries its full name. */
+.tn-scale__words {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: var(--space-4);
+  margin-block-start: var(--space-3);
+  font-size: var(--text-ui);
+  line-height: var(--leading-label);
+  color: var(--ink-2);
+}
+.tn-scale__word--start {
+  justify-self: start;
+}
+.tn-scale__word--middle {
+  justify-self: center;
+  text-align: center;
+}
+.tn-scale__word--end {
+  justify-self: end;
+  text-align: end;
+}
+/* Narrow: the end words stack, so they never meet the centre word. */
+@container tn-scale (max-width: 26rem) {
+  .tn-scale__word--start,
+  .tn-scale__word--end {
+    inline-size: min-content;
+  }
+}
+
+/* ======================================================================
+   Rest between parts, and the note for keys on pointing screens
+   ====================================================================== */
+
+.tn-rest {
+  --tn-gap: var(--space-8);
+  padding-block-start: var(--space-8);
+}
+
+.tn-rest__done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-end: calc(var(--space-4) - var(--tn-gap));
+}
+
+.tn-rest__line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-label);
+  color: var(--ink-2);
+}
+
+.tn-rest__check {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--ink);
+}
+
+/* The one value from the part that finished, on the done line's text edge. */
+.tn-rest__fit {
+  margin: 0;
+  padding-inline-start: calc(20px + var(--space-3));
+}
+
+.tn-rest__action {
+  padding-block-start: var(--space-2);
+}
+
+.tn-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border-radius: var(--radius-3);
+  background: var(--surface-tonal);
+}
+
+.tn-note__text {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink);
+}
+
+/* Keep your fit (signed out): the values, the account choice, and Not now. */
+.tn-keep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.tn-keep__values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tn-keep__later {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+/* The pause sheet closes with Resume or Esc; it has no close button. */
+.tn-pause .wa-dialog__close {
+  display: none;
+}
+
+/* ======================================================================
+   Pointing (cal-motor §5): fixed geometry, silent, no hover or hit effects
+   ====================================================================== */
+
+.tn-field-wrap {
+  inline-size: 100%;
+}
+
+.tn-field {
+  flex: none;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tn-field__surface {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}
+
+.tn-target {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #111111;
+  appearance: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.tn-target:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 4px;
+}
+
+/* The hold ring: no track, a 2 px arc that closes clockwise from 12 o'clock. */
+.tn-hold-ring {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.tn-hold-ring__fill {
+  fill: none;
+  stroke: #111111;
+  stroke-width: 2;
+  stroke-linecap: butt;
+}
+
+/* Drag: the ring to drop into is the 2 px home marker; the circle is the stimulus. */
+.tn-well {
+  position: absolute;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.tn-token {
+  position: absolute;
+  border-radius: 50%;
+  background: #111111;
+  cursor: grab;
+}
+.tn-field__surface:active .tn-token {
+  cursor: grabbing;
+}
+
+/* ======================================================================
+   Previews: reading and pointing
+   ====================================================================== */
+
+.tn-preview {
+  --tn-gap: var(--space-4);
+}
+
+/* The value on the text edge, the Original / Fitted control beside it (≥48em). */
+.tn-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.tn-preview__value {
+  margin: 0;
+  min-block-size: var(--target-min);
+  display: flex;
+  align-items: center;
+}
+
+.tn-preview__frame {
+  container: tn-frame / inline-size;
+  position: relative;
+  overflow: hidden;
+  border: var(--bw-hair) solid var(--line);
+  border-radius: var(--radius-4);
+  background: #ffffff;
+  color: #111111;
+}
+
+.tn-preview__frame--page {
+  padding: 28px 32px;
+}
+
+/* Text size, colours and spacing: each on its own line, 16 px apart. */
+.tn-adjust-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.tn-adjust-grid > .tn-controls__pair {
+  inline-size: 100%;
+}
+.tn-adjust-grid__row {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+/* A page for the reading preview: somebody else's article, in its own colours. */
+.tn-sample-article {
+  padding: 32px 36px 28px;
+  font-family: var(--tn-page-font);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tn-sample-article__kicker {
+  margin: 0 0 0.5em;
+  font-size: 0.9375em;
+  opacity: 0.75;
+}
+.tn-sample-article__title {
+  margin: 0 0 0.6em;
+  font-family: inherit;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+.tn-sample-article p {
+  margin: 0 0 0.85em;
+}
+.tn-sample-article p:last-child {
+  margin-block-end: 0;
+}
+
+/* Sample controls for the pointing preview, sized by --tn-t. */
+.tn-sample-ui {
+  --tn-t: 44px;
+  display: grid;
+  gap: 20px;
+  font-family: var(--tn-page-font);
+  font-size: 16px;
+  line-height: 1.3;
+  color: #1f1f1f;
+}
+
+.tn-sample-ui__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tn-sample-ui__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tn-t);
+  min-block-size: var(--tn-t);
+  padding-inline: 12px;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  color: #1f1f1f;
+  font-size: 15px;
+}
+
+.tn-sample-ui__links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid #e3e3e3;
+}
+.tn-sample-ui__links > li {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tn-t);
+  border-block-end: 1px solid #e3e3e3;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.tn-sample-ui__form {
+  display: flex;
+  gap: 8px;
+}
+.tn-sample-ui__input,
+.tn-sample-ui__button {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tn-t);
+  border-radius: 6px;
+}
+.tn-sample-ui__input {
+  flex: 1 1 auto;
+  padding-inline: 12px;
+  border: 1px solid #a8a8a8;
+  color: #6b6b6b;
+}
+.tn-sample-ui__button {
+  justify-content: center;
+  min-inline-size: var(--tn-t);
+  padding-inline: 16px;
+  background: #1f1f1f;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ======================================================================
+   Focus: mock pages (cal-attention §4). Greyscale plus the element under test.
+   ====================================================================== */
+
+.tn-mock {
+  font-family: var(--tn-page-font);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #1f1f1f;
+  background: #ffffff;
+}
+
+.tn-mock__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em 1.5em;
+  padding: 0.9em 1.25em;
+  border-block-end: 1px solid #e3e3e3;
+}
+.tn-mock__logo {
+  font-weight: 700;
+  font-size: 1.0625em;
+  letter-spacing: -0.01em;
+}
+.tn-mock__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.1em;
+  font-size: 0.9375em;
+  color: #595959;
+}
+.tn-mock__pill {
+  margin-inline-start: auto;
+  padding: 0.3em 0.95em;
+  border: 1px solid #b5b5b5;
+  border-radius: 999px;
+  font-size: 0.9375em;
+}
+
+.tn-mock__ticker {
+  overflow: hidden;
+  padding-block: 0.45em;
+  border-block-end: 1px solid #ebebeb;
+  background: #f4f4f4;
+  color: #4a4a4a;
+  font-size: 0.9375em;
+  white-space: nowrap;
+}
+.tn-mock__ticker-track {
+  display: inline-flex;
+  padding-inline-start: 1.25em;
+}
+.tn-mock--clean .tn-mock__ticker {
+  background: #fafafa;
+}
+
+.tn-mock__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tn-mock--busy .tn-mock__body {
+  grid-template-columns: minmax(0, 1fr) minmax(9em, 30%);
+}
+.tn-mock--busy[data-mirror] .tn-mock__body {
+  grid-template-columns: minmax(9em, 30%) minmax(0, 1fr);
+}
+.tn-mock--busy[data-mirror] .tn-mock__side {
+  order: -1;
+  border-inline-start: 0;
+  border-inline-end: 1px solid #e3e3e3;
+}
+
+.tn-mock__main {
+  min-inline-size: 0;
+  padding: 1em 1.25em 1.25em;
+}
+
+.tn-mock__hero {
+  position: relative;
+  overflow: hidden;
+  block-size: 5.5em;
+  margin-block-end: 1em;
+  border-radius: 6px;
+  background: #eeeeee;
+}
+.tn-mock__slides {
+  display: flex;
+  block-size: 100%;
+}
+.tn-mock__slide {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  gap: 1em;
+  /* Room for the badge in the top corner. */
+  padding-inline: 1.1em 5em;
+  font-weight: 700;
+  color: #333333;
+}
+.tn-mock__slide-img {
+  flex: none;
+  inline-size: 3.6em;
+  block-size: 3.6em;
+  border-radius: 4px;
+  background: #d2d2d2;
+}
+.tn-mock__live {
+  position: absolute;
+  inset-block-start: 0.6em;
+  inset-inline-end: 0.6em;
+  padding: 0.15em 0.65em;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: #ffffff;
+  font-size: 0.9375em;
+  font-weight: 700;
+}
+
+/* The static stand-in for motion (reduced motion): one bright, still block. */
+.tn-mock__salient {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  margin-block-end: 1em;
+  padding: 0.85em 1.1em;
+  border-radius: 6px;
+  background: #111111;
+  color: #ffffff;
+}
+
+.tn-mock__promos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+  margin-block-end: 1em;
+}
+.tn-mock__promo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-inline-size: 0;
+  padding: 0.55em;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background: #f3f3f3;
+  font-size: 0.9375em;
+  line-height: 1.25;
+}
+.tn-mock__promo--1 {
+  background: #e6e6e6;
+}
+.tn-mock__promo--2 {
+  background: #fafafa;
+}
+.tn-mock__promo-img {
+  flex: none;
+  inline-size: 1.8em;
+  block-size: 1.8em;
+  border-radius: 4px;
+  background: #c9c9c9;
+}
+
+.tn-mock__heading {
+  margin: 0 0 0.5em;
+  font-family: inherit;
+  font-size: 1.0625em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #1f1f1f;
+}
+
+.tn-mock__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.1em 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The side column leaves less room on busy pages: two columns keep labels whole. */
+.tn-mock--busy .tn-mock__links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tn-mock__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  row-gap: 0.15em;
+  min-inline-size: 0;
+  min-block-size: 2.5em;
+}
+.tn-mock__thumb {
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: 3px;
+  background: #d9d9d9;
+}
+.tn-mock__link {
+  /* A link keeps its words whole; a badge that no longer fits wraps below. */
+  min-inline-size: min-content;
+  min-block-size: 2.25em;
+  padding: 0.2em 0.1em;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: #1a1a1a;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tn-mock__link:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+.tn-mock__link[data-reveal] {
+  outline: 3px solid #111111;
+  outline-offset: 3px;
+}
+.tn-mock__badge {
+  flex: none;
+  padding: 0.05em 0.5em;
+  border-radius: 3px;
+  background: #e2e2e2;
+  color: #333333;
+  font-size: 0.9375em;
+  font-weight: 700;
+}
+
+.tn-mock__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  min-inline-size: 0;
+  padding: 1em;
+  border-inline-start: 1px solid #e3e3e3;
+  background: #fafafa;
+}
+.tn-mock__ad {
+  display: grid;
+  place-items: center;
+  min-block-size: 6.5em;
+  padding: 0.75em;
+  border-radius: 6px;
+  background: #dcdcdc;
+  font-size: 0.9375em;
+  line-height: 1.3;
+  text-align: center;
+}
+.tn-mock__side-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.9375em;
+  line-height: 1.3;
+  color: #444444;
+}
+.tn-mock__side-img {
+  flex: none;
+  inline-size: 2.2em;
+  block-size: 2.2em;
+  border-radius: 4px;
+  background: #d6d6d6;
+}
+
+/* Motion: only on animated trials, only when motion is welcome. Nothing faster
+   than 3 Hz, nothing that flashes (WCAG 2.3.1, cal-attention decision 5). */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion='reduce']) .tn-mock__slides--moving {
+    transition: transform 500ms var(--ease);
+  }
+  :root:not([data-wa-motion='reduce']) .tn-mock__ticker-track--moving {
+    animation: tn-ticker 20s linear infinite;
+  }
+  :root:not([data-wa-motion='reduce']) .tn-mock__live--moving {
+    animation: tn-pulse 1600ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes tn-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tn-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* The find bar: WebAble's instruction, drawn inside the stage. It stays at the
+   top of the view while the page below it scrolls. */
+.tn-findbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  min-block-size: 88px;
+  padding: 12px 12px 12px 24px;
+  border-block-end: 1px solid #e0dfd8;
+  background: #ffffff;
+  font-family: var(--font-sans);
+}
+.tn-findbar__prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  min-inline-size: 0;
+}
+.tn-findbar__verb {
+  font-size: var(--text-ui);
+  color: var(--ink-2);
+}
+.tn-findbar__target {
+  font-size: calc(24px * var(--wa-text-scale));
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+.tn-findbar__note {
+  flex-basis: 100%;
+  font-size: var(--text-ui);
+  color: var(--ink);
+}
+/* With the bars pinned, main scrolls and its top padding would leave a band of
+   page above a stuck find bar: it sticks at main's top edge instead. */
+.wa-task[data-task-fixed] .tn-findbar {
+  inset-block-start: calc(-1 * var(--space-6));
+}
+@container wa-task (min-width: 48em) {
+  .wa-task[data-task-fixed] .tn-findbar {
+    inset-block-start: calc(-1 * var(--space-8));
+  }
+}
+/* Stop motion keeps its natural width, at the end of the bar. */
+.tn-findbar__stop.wa-btn {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* Task B: a small flow page and its action row. */
+.tn-flow__body {
+  padding: 1.5em 1.75em 1.75em;
+}
+.tn-flow__title {
+  margin: 0 0 0.6em;
+  font-family: inherit;
+  font-size: 1.375em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1f1f1f;
+}
+.tn-flow__lines {
+  display: grid;
+  gap: 0.3em;
+  margin: 0 0 1.5em;
+  padding: 0;
+  list-style: none;
+  color: #4a4a4a;
+}
+.tn-flow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+}
+.tn-flow__aside {
+  margin-block-start: 1em;
+}
+.tn-flow__btn {
+  min-block-size: 2.75em;
+  padding: 0.55em 1.2em;
+  border: 1px solid #b5b5b5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f1f1f;
+  font: inherit;
+  font-size: 0.9375em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tn-flow__btn:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+.tn-flow__btn--salient {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+  font-weight: 700;
+}
+.tn-flow__btn--primary {
+  padding-inline: 1.6em;
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+  font-size: 1em;
+  font-weight: 700;
+}
+.tn-flow__btn--quiet {
+  min-block-size: 2.25em;
+  padding: 0.3em 0;
+  border: 0;
+  background: none;
+  color: #595959;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* Task C: one passage, dense or chunked. */
+.tn-text {
+  padding: 1.5em 1.75em 1.75em;
+  line-height: 1.55;
+}
+.tn-text__heading {
+  margin: 0 0 0.75em;
+  font-family: inherit;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: #1f1f1f;
+}
+.tn-text__para {
+  margin: 0;
+}
+.tn-text--chunked .tn-text__para + .tn-text__para {
+  margin-block-start: 0.9em;
+}
+.tn-text--dense .tn-text__para + .tn-text__para {
+  margin-block-start: 0.35em;
+}
+.tn-sentence--pick {
+  border-radius: 2px;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tn-sentence--pick:hover {
+    background: #efefef;
+    box-shadow: 0 0 0 2px #efefef;
+  }
+}
+
+.tn-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.tn-choice.wa-btn {
+  justify-content: flex-start;
+  padding-block: var(--space-4);
+  padding-inline: var(--space-6);
+  text-align: start;
+  white-space: normal;
+  font-weight: var(--weight-regular);
+}
+
+/* Task D: two pages side by side, then the scale. */
+.tn-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.tn-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  min-inline-size: 0;
+}
+/* Pages at 64 %, cropped from the top: the frame is the picture's scaled
+   height (measured, --tn-thumb-h), never more than 15rem. */
+.tn-thumb__frame {
+  position: relative;
+  overflow: hidden;
+  block-size: min(var(--tn-thumb-h, 15rem), 15rem);
+  max-block-size: 15rem;
+  border: var(--bw-hair) solid var(--line);
+  border-radius: var(--radius-3);
+  background: #ffffff;
+}
+.tn-thumb__scale {
+  inline-size: 156.25%;
+  transform: scale(0.64);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.tn-thumb__label {
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+
+/* ======================================================================
+   Your fit. Rows, their values and the Adjust editor
+   are the app's and the shared FitRow's; only Keep new / Keep old is Tune's.
+   ====================================================================== */
+
+.tn-fit {
+  --tn-gap: var(--space-8);
+}
+
+.tn-fit__keep {
+  padding-block: var(--space-2) var(--space-4);
+}
+
+/* "Left as sites made them" holds rows, not prose: the list takes the full
+   width (its values and Adjust line up with the rows above), in ink, and the
+   disclosure's own hairline closes it. */
+.tn-fit__rest .wa-disclosure__inner {
+  max-inline-size: none;
+  padding-block-end: 0;
+  color: var(--ink);
+}
+.tn-fit__rest .wa-fitrows > :last-child {
+  border-block-end: 0;
+}
+
+/* ======================================================================
+   Narrow screens (reflow to 320 px)
+   ====================================================================== */
+
+@container wa-task (max-width: 47.99em) {
+  .tn-screen {
+    --tn-gap: var(--space-5);
+  }
+  .tn-intro {
+    --tn-gap: var(--space-8);
+  }
+
+  .tn-parts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .tn-parts > li {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    padding-inline-end: 0;
+    padding-block-start: var(--space-3);
+  }
+
+  .tn-stage {
+    padding: 16px;
+  }
+  .tn-stage--comfort {
+    grid-template-rows: minmax(128px, auto);
+  }
+  .tn-stage--bleed,
+  .tn-stage--page,
+  .tn-stage--text {
+    padding: 0;
+  }
+
+  .tn-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tn-controls > .wa-btn,
+  .tn-controls__pair {
+    inline-size: 100%;
+  }
+  /* Answers stay side by side, so the sentence and its answers fit on one
+     screen: scrolling to answer would count as reading time. Each answer is
+     as wide as its words; at a large text size a label wraps inside its
+     button before the row does (below, only words that no longer fit side by
+     side move an answer to a row of its own). */
+  .tn-responses {
+    flex-wrap: nowrap;
+  }
+  .tn-responses > .tn-response {
+    flex: 1 1 auto;
+    min-inline-size: min-content;
+  }
+  .tn-response.wa-btn {
+    padding-inline: var(--space-2);
+  }
+  .tn-response > .wa-btn__label {
+    justify-content: center;
+  }
+  .tn-response .tn-response__label {
+    text-align: center;
+  }
+  /* Key hints are for keyboards; small screens are mostly touch. */
+  .tn-keyhint {
+    display: none;
+  }
+  /* Smaller and Larger share the row at equal width, with a little less
+     padding so they stay side by side at a larger text size too. */
+  .tn-controls__pair > .wa-btn {
+    --_px: var(--space-4);
+    flex: 1 1 0;
+    min-inline-size: max-content;
+  }
+  .tn-controls .wa-btn,
+  .tn-responses .wa-btn {
+    white-space: normal;
+  }
+
+  .tn-responses--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tn-responses--stack {
+    flex-direction: column;
+  }
+  .tn-responses--stack > .tn-response {
+    flex: none;
+    inline-size: 100%;
+  }
+  .tn-responses--stack .tn-response > .wa-btn__label {
+    justify-content: flex-start;
+  }
+
+  .tn-options__list {
+    flex-direction: column;
+  }
+  .tn-option {
+    inline-size: 100%;
+  }
+  /* "How do you usually point?" as a 2 x 2 grid. */
+  .tn-options--inputs .tn-options__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tn-options--inset {
+    padding-inline-start: var(--space-4);
+  }
+
+  .tn-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tn-mock--busy .tn-mock__body,
+  .tn-mock--busy[data-mirror] .tn-mock__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tn-mock__side {
+    border-inline-start: 0;
+    border-block-start: 1px solid #e3e3e3;
+  }
+  .tn-mock--busy[data-mirror] .tn-mock__side {
+    order: 0;
+    border-inline-end: 0;
+  }
+  .tn-mock__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tn-mock__promos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tn-findbar {
+    padding-inline-start: 16px;
+  }
+
+  .tn-preview__frame--page {
+    padding: 20px;
+  }
+  /* Original / Fitted and Keep new / Keep old share the row at equal width. */
+  .tn-screen .wa-segmented {
+    display: flex;
+    inline-size: 100%;
+  }
+  .tn-screen .wa-segmented__item {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-inline: var(--space-2);
+    text-align: center;
+  }
+}
+
+/* Words too large for three answers side by side (above about 1.6× text on
+   a phone): the answers wrap to a second row rather than run off the screen.
+   The query is in the screen's own ems, so it follows the text scale; three
+   answers need about 11.5em side by side. */
+@container tn-screen (max-width: 11.49em) {
+  .tn-responses {
+    flex-wrap: wrap;
+  }
+}
+
+/* On busy pages at phone width a link has the row to itself, so its badge
+   and thumbnail never sit on its words. */
+@container wa-task (max-width: 30em) {
+  .tn-mock--busy .tn-mock__links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================================
+   Forced colours: keep stimuli visible with system colours
+   ====================================================================== */
+
+@media (forced-colors: active) {
+  .tn-stage {
+    border-color: CanvasText;
+  }
+  .tn-target,
+  .tn-token {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .tn-well {
+    border-color: CanvasText;
+  }
+  .tn-option[data-selected],
+  .tn-scale__step[data-selected] {
+    outline: 2px solid Highlight;
+  }
+  .tn-option__mark,
+  .tn-scale__step {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+  .tn-option[data-selected] .tn-option__mark {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .tn-option:not(.tn-option--check)[data-selected] .tn-option__mark::after,
+  .tn-scale__step[data-selected]::after {
+    background: HighlightText;
+  }
+  .tn-parts > li::before,
+  .tn-eyebrow::before {
+    background: CanvasText;
+  }
+  .tn-hold-ring__fill {
+    stroke: CanvasText;
+  }
+}
+
+/* ======================================================================
+   Motion: chrome transitions follow the tokens and the person's setting
+   ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-option,
+  .tn-option__mark,
+  .tn-scale__step {
+    transition: none;
+  }
+}
+:root[data-wa-motion='reduce'] .tn-option,
+:root[data-wa-motion='reduce'] .tn-option__mark,
+:root[data-wa-motion='reduce'] .tn-scale__step {
+  transition: none;
+}

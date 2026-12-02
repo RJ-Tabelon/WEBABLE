@@ -34,7 +34,7 @@ export interface IconButtonProps extends Omit<
   ref?: Ref<HTMLButtonElement>;
 }
 
-/** Circular icon-only button with a required label (design-final §7.1). */
+/** Circular icon-only button with a required label. */
 export function IconButton({
   icon,
   label,

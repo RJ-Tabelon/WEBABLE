@@ -21,7 +21,7 @@ export interface OfferBlockProps {
 }
 
 /**
- * Offer block (design-final §7.17): the one contained surface in the popup.
+ * Offer block: the one contained surface in the popup.
  * [Try it] and [Not now] are equal in width and height, so declining costs the
  * same as accepting. Offers are never modal and never silent.
  */

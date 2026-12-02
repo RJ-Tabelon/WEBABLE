@@ -111,7 +111,7 @@ export interface TextFieldProps
 }
 
 /**
- * Text input (design-final §7.7): 48 px, radius 8, line-strong edge, label above.
+ * Text input: 48 px, radius 8, line-strong edge, label above.
  * Always pass `autoComplete`; paste is never blocked. Placeholders are examples only.
  */
 export function TextField({
@@ -169,7 +169,7 @@ export interface SelectProps
   selectClassName?: string;
 }
 
-/** Native select in the input box with a 20 px chevron (design-final §7.7). Always native. */
+/** Native select in the input box with a 20 px chevron. Always native. */
 export function Select({
   label,
   hint,

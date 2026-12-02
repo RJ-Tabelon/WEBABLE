@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
-import { Mark } from './glyphs';
+import { LogoMark } from './glyphs';
 import { cx } from './internal/cx';
 
 export interface WordmarkProps {
-  /** Show the mark before the word (the lockup). Default true. */
+  /** Show the W before the word (the lockup). Default true. */
   withMark?: boolean;
   /**
-   * Height of the mark glyph in px. Default 16: the lockup's glyph beside the
-   * 20 px word, 8 px apart. Keep the default unless a surface has a reason.
+   * Height of the W in px. Default 15: the W beside the 20 px word, 8 px
+   * apart. Keep the default unless a surface has a reason.
    */
   glyphSize?: number;
   /**
    * @deprecated The old 24-grid box size (24 on the site, 20 in the popup).
-   * Mapped to the tight glyph (24 → 16); use the default lockup instead.
+   * Mapped to the lockup's W (24 → 15); use the default lockup instead.
    */
   markSize?: number;
   /** Replace the visible word (rare). Default "WebAble". */
@@ -21,7 +21,7 @@ export interface WordmarkProps {
 }
 
 /**
- * The lockup: the mark, cropped to its own bounds (16 px tall), 8 px before
+ * The lockup: the W logo (15 px tall, about the word's cap height), 8 px before
  * "WebAble" in WebAble Sans at medium weight, −0.01em, 20 px. The tailed l is
  * native to Atkinson Hyperlegible Next: legibility made visible. Every surface
  * (site, app, Tune, popup, welcome) uses this same lockup.
@@ -34,7 +34,7 @@ export function Wordmark({
   className,
 }: WordmarkProps) {
   const glyph =
-    glyphSize ?? (markSize !== undefined ? (markSize * 16) / 24 : 16);
+    glyphSize ?? (markSize !== undefined ? (markSize * 15) / 24 : 15);
   return (
     <span
       className={cx(
@@ -44,7 +44,7 @@ export function Wordmark({
       )}
     >
       {withMark ? (
-        <Mark tight size={glyph} className="wa-wordmark__mark" />
+        <LogoMark size={glyph} className="wa-wordmark__mark" />
       ) : null}
       <span className="wa-wordmark__word">{children}</span>
     </span>

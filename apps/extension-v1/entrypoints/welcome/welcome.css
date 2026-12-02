@@ -1,0 +1,244 @@
+/*
+ * Welcome page (Task density): one centred column,
+ * one decision per region, index rules (at most prose width) between
+ * regions, numbered hairline rows for the steps. Tokens only.
+ */
+
+.wl {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.wl-bar {
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+.wl-bar__inner {
+  display: flex;
+  align-items: center;
+  max-inline-size: calc(var(--w-task) + 2 * var(--gutter));
+  min-block-size: var(--task-bar-h);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wl-bar .wa-wordmark {
+  font-size: var(--text-title);
+}
+
+.wl-main {
+  flex: 1 0 auto;
+  display: grid;
+  gap: var(--space-12);
+  inline-size: 100%;
+  max-inline-size: calc(var(--w-task) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-16) var(--gutter) var(--space-16);
+}
+
+.wl-intro {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.wl-eyebrow {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wl-title {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--track-h1);
+  max-inline-size: 16ch;
+}
+@media (min-width: 64em) {
+  .wl-title {
+    font-size: 2.75rem;
+  }
+}
+
+.wl-lead {
+  max-inline-size: var(--w-prose);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: var(--ink-2);
+}
+
+.wl-region {
+  display: grid;
+  gap: var(--space-4);
+}
+.wl-region > .wa-index-rule {
+  max-inline-size: var(--w-prose);
+}
+
+.wl-body {
+  max-inline-size: var(--w-prose);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+
+.wl-note {
+  max-inline-size: var(--w-prose);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+/* Numbered steps: 56 px rows split by hairlines. The action sits under the
+   text on narrow windows and at the right edge from 48em. */
+.wl-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wl-step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-4);
+  row-gap: var(--space-3);
+  min-block-size: var(--row-min);
+  padding-block: var(--space-4);
+}
+.wl-step + .wl-step {
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+.wl-step__n {
+  font-family: var(--font-mono);
+  font-size: var(--text-title);
+  font-weight: var(--weight-mono);
+  line-height: var(--leading-title);
+  color: var(--ink-2);
+}
+.wl-step__text {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.wl-step__title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-title);
+  letter-spacing: var(--track-text);
+}
+.wl-step__body {
+  max-inline-size: var(--w-prose);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+}
+.wl-step__text > .wl-note {
+  margin-block-start: var(--space-1);
+}
+.wl-step__action {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-inline-size: 0;
+}
+.wl-step__action .wa-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-size: var(--text-ui);
+}
+@media (min-width: 48em) {
+  .wl-step {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+  }
+  .wl-step__action {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    justify-content: flex-end;
+    max-inline-size: 22rem;
+  }
+}
+@media (max-width: 29.99em) {
+  .wl-step__action > .wa-btn {
+    inline-size: 100%;
+  }
+}
+
+.wl-step__done {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.wl-step__done:focus {
+  outline: none;
+}
+.wl-step__check {
+  flex: none;
+  margin-block-start: 0.25em;
+  color: var(--ink);
+}
+
+.wl-facts {
+  display: grid;
+  margin: 0;
+  max-inline-size: var(--w-prose);
+}
+.wl-fact {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+.wl-fact + .wl-fact {
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+.wl-fact dt {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+}
+.wl-fact dd {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+}
+
+.wl-footer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--gutter);
+  border-block-start: var(--bw-hair) solid var(--line);
+  background: var(--surface-tonal);
+}
+.wl-footer > * {
+  inline-size: 100%;
+  max-inline-size: var(--w-task);
+  margin-inline: auto;
+}
+.wl-honest {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+.wl-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+  font-size: var(--text-ui);
+}
+.wl-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+}

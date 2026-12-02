@@ -1,4 +1,4 @@
-/** The extension states a person can see (design-final §7.13). */
+/** The extension states a person can see. */
 export type ExtensionStatus =
   'on' | 'checking' | 'adapted' | 'paused' | 'attention' | 'cant-run';
 
