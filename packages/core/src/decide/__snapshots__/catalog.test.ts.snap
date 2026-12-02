@@ -1,0 +1,153 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildQuestions: catalog wa-cat-1.0.0 > builds the worked example exactly 1`] = `
+"{
+  "state": {
+    "page": {
+      "signals": [
+        "og_type_article",
+        "readerable",
+        "has_site_search"
+      ],
+      "main": {
+        "found_by": "readability",
+        "zone": "center_column",
+        "width": "30-60%"
+      },
+      "counts": {
+        "regions": "11-30",
+        "links": ">100",
+        "buttons": "11-30",
+        "text_inputs": "2-3",
+        "forms": "1",
+        "required_fields": "0",
+        "headings": "11-30",
+        "images": "11-30",
+        "videos": "0",
+        "text_amount": "10k-50k chars"
+      },
+      "layout": {
+        "viewport": "desktop",
+        "page_height": "3-10 screens",
+        "pinned_bars": "2"
+      }
+    }
+  },
+  "questions": {
+    "role_r4": {
+      "type": "choice",
+      "instructions": {
+        "question": "What job does the block described in \`region\` do on the page described in \`page\`?",
+        "region": {
+          "zone": "right_rail",
+          "width": "15-30%",
+          "height": "1-3 screens",
+          "pinned": "no",
+          "landmark": "complementary",
+          "tag": "aside",
+          "dom_position": "after_main",
+          "links": "11-30",
+          "link_density": "high",
+          "text_amount": "500-2k chars",
+          "buttons": "0",
+          "inputs": "0",
+          "required_fields": false,
+          "repeated_cards": "4-8",
+          "images": "4-10",
+          "video": false,
+          "iframe_kind": "none",
+          "motion": "none",
+          "class_words": [
+            "sidebar",
+            "related",
+            "widget"
+          ],
+          "heading_words": "most popular",
+          "control_words": []
+        }
+      },
+      "criteria": {
+        "main_content": {
+          "what": "The primary content the page exists for: the article body, the result list, the product details, the working area of an app, or the main form.",
+          "not_for": "Side panels, teasers for other pages, site-wide menus."
+        },
+        "navigation": {
+          "what": "Site or section menus, a header with menu links, breadcrumbs, pagination, a table of contents, or filters and sorting for a list.",
+          "not_for": "Rails of teaser cards for other articles or products."
+        },
+        "promo_ad": {
+          "what": "Advertising, sponsored or promoted items, marketing or sale banners, newsletter or app-install prompts.",
+          "not_for": "Links to related articles with no sales purpose; cookie or privacy notices."
+        },
+        "recommendations": {
+          "what": "Teasers pointing to other content: related, recommended, trending, popular, more-from or you-may-also-like rails.",
+          "not_for": "The main list on a feed or search page; paid advertising."
+        },
+        "chat_widget": {
+          "what": "A floating chat launcher or chat window run by a support or sales chat service.",
+          "not_for": "A help or contact section that is part of the page layout."
+        },
+        "consent_banner": {
+          "what": "A cookie, privacy or consent notice asking the visitor to accept, reject or manage settings.",
+          "not_for": "A sign-in prompt or a newsletter popup."
+        },
+        "help_contact": {
+          "what": "Ways to get help: help or support links, contact details or a contact form, FAQ, accessibility or feedback links.",
+          "not_for": "A floating chat launcher; the site footer as a whole."
+        },
+        "form": {
+          "what": "Fields the visitor fills in and submits to do the page's task: checkout, sign-in, booking, application, advanced search.",
+          "not_for": "A single newsletter box; the site search box in the header."
+        },
+        "footer": {
+          "what": "The site footer: the bottom block of site links, legal notices, copyright and social links.",
+          "not_for": "A help or contact block that stands on its own."
+        },
+        "other": {
+          "what": "A clear job not listed here, such as comments, a media player, an author bio or a logo-only header, or too little evidence to tell.",
+          "not_for": null
+        }
+      }
+    },
+    "task_r4": {
+      "type": "noul",
+      "instructions": {
+        "question": "Would a visitor doing the main thing this page is for need to read or use the block described in \`region\`?",
+        "region": {
+          "zone": "right_rail",
+          "width": "15-30%",
+          "height": "1-3 screens",
+          "pinned": "no",
+          "landmark": "complementary",
+          "tag": "aside",
+          "dom_position": "after_main",
+          "links": "11-30",
+          "link_density": "high",
+          "text_amount": "500-2k chars",
+          "buttons": "0",
+          "inputs": "0",
+          "required_fields": false,
+          "repeated_cards": "4-8",
+          "images": "4-10",
+          "video": false,
+          "iframe_kind": "none",
+          "motion": "none",
+          "class_words": [
+            "sidebar",
+            "related",
+            "widget"
+          ],
+          "heading_words": "most popular",
+          "control_words": []
+        }
+      },
+      "criteria": {
+        "true": "The block holds content or controls needed for the page's main task, such as filters, the cart, player controls, form fields, pagination or help.",
+        "false": "The block can be ignored without affecting the main task, such as ads, teasers for other pages or decorative banners."
+      }
+    }
+  },
+  "estimatedTokens": 1206,
+  "trimmed": []
+}"
+`;
