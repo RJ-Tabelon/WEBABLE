@@ -1,0 +1,2092 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Refill prescriptions | Alderra Pharmacy</title>
+    <meta
+      name="description"
+      content="Refill your prescriptions online and pick them up at your Alderra Pharmacy store."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 25c-1-6 1-13 10-19-1 9-5 16-10 19z' fill='%230E7C86'/%3E%3Cpath d='M14 25C8 22 4 16 5 8c6 3 9 9 9 17z' fill='%23F26B1D'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="alderra.css" />
+    <script src="alderra.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="promo" role="region" aria-label="Current offers">
+      <a href="info.html?p=savings">25% off $40+ with code FALL25</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="info.html?p=flu-shots">Flu shots: walk in today</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="info.html?p=delivery">Free delivery over $35</a>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="refill.html">
+          <svg
+            class="brand-leaf"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            aria-hidden="true"
+          >
+            <path d="M14 25c-1-6 1-13 10-19-1 9-5 16-10 19z" fill="#0E7C86" />
+            <path
+              d="M14 25C8 22 4 16 5 8c6 3 9 9 9 17z"
+              fill="#F26B1D"
+              opacity=".92"
+            />
+            <path
+              d="M14 25c0-5 2-10 7-15"
+              stroke="#fff"
+              stroke-width="1.2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Alderra Pharmacy</span>
+        </a>
+        <form class="search" role="search" action="#" data-search>
+          <label class="visually-hidden" for="site-search"
+            >Search products and health info</label
+          >
+          <input
+            id="site-search"
+            type="search"
+            name="q"
+            placeholder="Search products and health info"
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <circle
+                cx="10.5"
+                cy="10.5"
+                r="6.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+              />
+              <path
+                d="M15.5 15.5 21 21"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <div class="search-hint" hidden data-search-hint>
+            Search isn't available in this demo.
+          </div>
+        </form>
+        <div class="store">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+          </svg>
+          <div>
+            <span class="store-line">Store #4127 · Open until 9 PM</span>
+            <a class="store-change" href="info.html?p=store-locator"
+              >Change store</a
+            >
+          </div>
+        </div>
+        <nav class="header-links" aria-label="Account and cart">
+          <a class="header-link" href="info.html?p=account">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M4 21c1.2-4.2 4.3-6 8-6s6.8 1.8 8 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Account</span>
+          </a>
+          <a class="header-link" href="info.html?p=cart">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9.5" cy="20" r="1.4" fill="currentColor" />
+              <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+            </svg>
+            <span>Cart (<span data-cart-count>0</span>)</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul class="wrap nav-list">
+        <li class="has-menu">
+          <button
+            class="nav-item"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-pharmacy"
+          >
+            Pharmacy <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-menu" id="menu-pharmacy" hidden>
+            <ul>
+              <li><a href="refill.html">Refill prescriptions</a></li>
+              <li>
+                <a href="info.html?p=transfer">Transfer a prescription</a>
+              </li>
+              <li><a href="info.html?p=auto-refill">Auto Refill</a></li>
+              <li><a href="info.html?p=rx-history">Prescription history</a></li>
+              <li>
+                <a href="info.html?p=insurance">Insurance and coverage</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-menu">
+          <button
+            class="nav-item"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-health"
+          >
+            Health <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-menu" id="menu-health" hidden>
+            <ul>
+              <li><a href="info.html?p=health-a-z">Health A–Z</a></li>
+              <li><a href="info.html?p=drug-info">Drug information</a></li>
+              <li><a href="info.html?p=clinic">Walk-in clinic</a></li>
+              <li><a href="info.html?p=screenings">Health screenings</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-menu">
+          <button
+            class="nav-item"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-shop"
+          >
+            Shop <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-menu" id="menu-shop" hidden>
+            <ul>
+              <li><a href="info.html?p=cold-flu">Cold, cough and flu</a></li>
+              <li>
+                <a href="info.html?p=vitamins">Vitamins and supplements</a>
+              </li>
+              <li><a href="info.html?p=personal-care">Personal care</a></li>
+              <li><a href="info.html?p=baby">Baby and kids</a></li>
+              <li><a href="info.html?p=household">Household</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-menu">
+          <button
+            class="nav-item"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-savings"
+          >
+            Savings <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-menu" id="menu-savings" hidden>
+            <ul>
+              <li><a href="info.html?p=coupons">Digital coupons</a></li>
+              <li>
+                <a href="info.html?p=alderra-plus">Alderra+ membership</a>
+              </li>
+              <li><a href="info.html?p=rewards">Rewards</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav-item" href="info.html?p=photo">Photo</a></li>
+        <li><a class="nav-item" href="info.html?p=weekly-ad">Weekly Ad</a></li>
+        <li>
+          <a class="nav-item nav-halloween" href="info.html?p=halloween"
+            >Halloween</a
+          >
+        </li>
+        <li><a class="nav-item" href="info.html?p=vaccines">Vaccines</a></li>
+        <li>
+          <a class="nav-item" href="info.html?p=espanol" lang="es">Español</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="wrap">
+      <section
+        class="hero"
+        aria-label="Featured offers"
+        aria-roledescription="carousel"
+      >
+        <div class="hero-track">
+          <div
+            class="hero-slide slide-flu"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 3"
+          >
+            <div class="hero-copy">
+              <p class="hero-kicker">Flu season is here</p>
+              <h2 class="hero-title">Get your flu shot + earn $5 in rewards</h2>
+              <p class="hero-sub">
+                Walk in or schedule at any Alderra pharmacy. $0 with most
+                insurance.
+              </p>
+              <a class="hero-cta cta-coral" href="info.html?p=schedule-flu-shot"
+                >Schedule now</a
+              >
+            </div>
+            <svg
+              class="hero-art"
+              width="300"
+              height="210"
+              viewBox="0 0 300 210"
+              aria-hidden="true"
+            >
+              <circle cx="170" cy="105" r="92" fill="#FFD9C7" />
+              <circle cx="248" cy="40" r="10" fill="#FFB596" />
+              <circle cx="84" cy="178" r="7" fill="#FFB596" />
+              <path
+                d="M170 34l58 20v42c0 40-25 66-58 80-33-14-58-40-58-80V54z"
+                fill="#fff"
+                stroke="#E4572E"
+                stroke-width="5"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="160"
+                y="70"
+                width="20"
+                height="62"
+                rx="4"
+                fill="#E4572E"
+              />
+              <rect
+                x="139"
+                y="91"
+                width="62"
+                height="20"
+                rx="4"
+                fill="#E4572E"
+              />
+              <g transform="rotate(-38 92 118)">
+                <rect
+                  x="40"
+                  y="108"
+                  width="86"
+                  height="20"
+                  rx="5"
+                  fill="#fff"
+                  stroke="#8A3B00"
+                  stroke-width="3"
+                />
+                <rect
+                  x="50"
+                  y="112"
+                  width="48"
+                  height="12"
+                  rx="2"
+                  fill="#9FD6DB"
+                />
+                <rect
+                  x="126"
+                  y="114"
+                  width="16"
+                  height="8"
+                  rx="2"
+                  fill="#8A3B00"
+                />
+                <rect x="142" y="117" width="26" height="2.5" fill="#8A3B00" />
+                <rect
+                  x="24"
+                  y="104"
+                  width="16"
+                  height="28"
+                  rx="3"
+                  fill="#8A3B00"
+                />
+              </g>
+              <circle
+                cx="246"
+                cy="150"
+                r="30"
+                fill="#F2B233"
+                stroke="#C98612"
+                stroke-width="4"
+              />
+              <text
+                x="246"
+                y="160"
+                text-anchor="middle"
+                font-family="Helvetica, Arial, sans-serif"
+                font-size="26"
+                font-weight="700"
+                fill="#7A4A00"
+              >
+                $5
+              </text>
+            </svg>
+          </div>
+          <div
+            class="hero-slide slide-plus"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 3"
+          >
+            <div class="hero-copy">
+              <p class="hero-kicker">Alderra+ membership</p>
+              <h2 class="hero-title">
+                Free delivery and 10% off Alderra brand, every day
+              </h2>
+              <p class="hero-sub">
+                Plus a $5 reward every month. Try it free for 30 days.
+              </p>
+              <a class="hero-cta cta-white" href="info.html?p=alderra-plus"
+                >Join now</a
+              >
+            </div>
+            <svg
+              class="hero-art"
+              width="300"
+              height="210"
+              viewBox="0 0 300 210"
+              aria-hidden="true"
+            >
+              <circle cx="170" cy="105" r="92" fill="#0B666E" />
+              <g transform="rotate(-8 160 110)">
+                <rect
+                  x="62"
+                  y="52"
+                  width="200"
+                  height="124"
+                  rx="14"
+                  fill="#F6FBFB"
+                />
+                <rect
+                  x="62"
+                  y="52"
+                  width="200"
+                  height="40"
+                  rx="14"
+                  fill="#F26B1D"
+                />
+                <rect x="62" y="78" width="200" height="14" fill="#F26B1D" />
+                <path
+                  d="M88 82c-.6-4 .6-9 7-13-.6 6-3.4 10.7-7 13z"
+                  fill="#fff"
+                />
+                <path
+                  d="M88 82c-4-2-6.7-6-6-11.4 4 2 6 6 6 11.4z"
+                  fill="#FFE1CC"
+                />
+                <text
+                  x="104"
+                  y="79"
+                  font-family="Helvetica, Arial, sans-serif"
+                  font-size="17"
+                  font-weight="700"
+                  fill="#fff"
+                >
+                  Alderra+
+                </text>
+                <rect
+                  x="82"
+                  y="110"
+                  width="34"
+                  height="26"
+                  rx="5"
+                  fill="#E9C46A"
+                />
+                <path
+                  d="M82 123h34M99 110v26"
+                  stroke="#C9A24A"
+                  stroke-width="2"
+                />
+                <rect
+                  x="82"
+                  y="148"
+                  width="120"
+                  height="8"
+                  rx="4"
+                  fill="#C9D9DB"
+                />
+                <rect
+                  x="210"
+                  y="148"
+                  width="32"
+                  height="8"
+                  rx="4"
+                  fill="#C9D9DB"
+                />
+                <text
+                  x="242"
+                  y="128"
+                  text-anchor="end"
+                  font-family="Helvetica, Arial, sans-serif"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#0B666E"
+                  letter-spacing="1.5"
+                >
+                  MEMBER
+                </text>
+              </g>
+              <circle cx="250" cy="44" r="16" fill="#F2B233" />
+              <path
+                d="M243 44l5 5 9-10"
+                stroke="#7A4A00"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div
+            class="hero-slide slide-halloween"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 3"
+          >
+            <div class="hero-copy">
+              <p class="hero-kicker">Halloween deals</p>
+              <h2 class="hero-title">Candy and treats: buy 1, get 1 free</h2>
+              <p class="hero-sub">
+                Mix and match fun-size bags, costumes and decor. Ends Oct 31.
+              </p>
+              <a class="hero-cta cta-orange" href="info.html?p=halloween"
+                >Shop Halloween</a
+              >
+            </div>
+            <svg
+              class="hero-art"
+              width="300"
+              height="210"
+              viewBox="0 0 300 210"
+              aria-hidden="true"
+            >
+              <circle cx="170" cy="105" r="92" fill="#4B2A63" />
+              <circle cx="232" cy="46" r="4" fill="#FFE8B0" />
+              <circle cx="96" cy="40" r="3" fill="#FFE8B0" />
+              <circle cx="252" cy="96" r="2.5" fill="#FFE8B0" />
+              <path
+                d="M168 66c-2-12 3-22 14-26"
+                stroke="#3E7C33"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <ellipse cx="140" cy="124" rx="44" ry="54" fill="#E8701F" />
+              <ellipse cx="196" cy="124" rx="44" ry="54" fill="#E8701F" />
+              <ellipse cx="168" cy="124" rx="38" ry="57" fill="#F58A2E" />
+              <path
+                d="M146 112l12-14 12 14zM176 112l12-14 12 14z"
+                fill="#3A1F00"
+              />
+              <path
+                d="M140 140c10 12 46 12 56 0l-8 4-6-6-7 7-6-7-7 7-6-6z"
+                fill="#3A1F00"
+              />
+              <g transform="rotate(18 82 160)">
+                <rect
+                  x="60"
+                  y="150"
+                  width="44"
+                  height="20"
+                  rx="10"
+                  fill="#F2B233"
+                />
+                <path d="M60 160l-12-9v18zM104 160l12-9v18z" fill="#F2B233" />
+                <path
+                  d="M72 150v20M82 150v20M92 150v20"
+                  stroke="#E27D00"
+                  stroke-width="3"
+                />
+              </g>
+              <g transform="rotate(-14 252 160)">
+                <rect
+                  x="232"
+                  y="150"
+                  width="40"
+                  height="20"
+                  rx="10"
+                  fill="#9FD6DB"
+                />
+                <path d="M232 160l-11-8v16zM272 160l11-8v16z" fill="#9FD6DB" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-dots" role="group" aria-label="Choose a slide">
+          <button
+            class="hero-dot"
+            type="button"
+            aria-label="Show slide 1 of 3"
+            aria-current="true"
+            data-slide="0"
+          ></button>
+          <button
+            class="hero-dot"
+            type="button"
+            aria-label="Show slide 2 of 3"
+            data-slide="1"
+          ></button>
+          <button
+            class="hero-dot"
+            type="button"
+            aria-label="Show slide 3 of 3"
+            data-slide="2"
+          ></button>
+        </div>
+      </section>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="info.html?p=home">Home</a></li>
+          <li><a href="info.html?p=pharmacy">Pharmacy</a></li>
+          <li><span aria-current="page">Refill</span></li>
+        </ol>
+      </nav>
+
+      <div class="layout">
+        <main id="main" class="main-col">
+          <section
+            class="refill"
+            data-view="refill"
+            aria-labelledby="refill-title"
+          >
+            <h1 id="refill-title">Refill prescriptions</h1>
+            <p class="intro">
+              Select the prescriptions you want to refill, choose how you'd like
+              to get them, and review your order before you confirm. Most
+              refills are ready in about 2 hours at your selected store. If a
+              prescription has no refills left, we'll contact your prescriber
+              for you. Refill requests submitted online are reviewed by a
+              licensed pharmacist before they are filled, and you'll get a text
+              or email when your order is ready for pickup or out for delivery.
+              Insurance changes may affect your copay.
+            </p>
+
+            <form class="refill-form" action="#" novalidate data-refill-form>
+              <fieldset class="card rx-card">
+                <legend class="visually-hidden">Prescriptions to refill</legend>
+                <div class="card-head">
+                  <span class="card-title"
+                    >Your prescriptions <span class="count">(3)</span></span
+                  >
+                  <span class="patient"
+                    >Showing prescriptions for Rosa M. ·
+                    <a href="info.html?p=switch-patient"
+                      >Switch patient</a
+                    ></span
+                  >
+                </div>
+                <div class="rx-row">
+                  <input
+                    type="checkbox"
+                    id="rx-atorvastatin"
+                    name="rx"
+                    value="atorvastatin"
+                    checked
+                    aria-describedby="rx-atorvastatin-meta"
+                    data-copay="4.00"
+                  />
+                  <div class="rx-text">
+                    <label class="rx-name" for="rx-atorvastatin"
+                      >Atorvastatin 20 mg tablet</label
+                    >
+                    <div class="rx-meta" id="rx-atorvastatin-meta">
+                      Rx #6214-0387 · Qty 30 · 2 refills left · Last filled Sep
+                      24 · Est. copay $4.00
+                    </div>
+                  </div>
+                  <span class="rx-badge">Ready to refill</span>
+                </div>
+                <div class="rx-row">
+                  <input
+                    type="checkbox"
+                    id="rx-lisinopril"
+                    name="rx"
+                    value="lisinopril"
+                    aria-describedby="rx-lisinopril-meta"
+                    data-copay="2.50"
+                  />
+                  <div class="rx-text">
+                    <label class="rx-name" for="rx-lisinopril"
+                      >Lisinopril 10 mg tablet</label
+                    >
+                    <div class="rx-meta" id="rx-lisinopril-meta">
+                      Rx #6214-1152 · 1 refill left · $2.50
+                    </div>
+                  </div>
+                  <span class="rx-badge">Ready to refill</span>
+                </div>
+                <div class="rx-row is-disabled">
+                  <input
+                    type="checkbox"
+                    id="rx-metformin"
+                    name="rx"
+                    value="metformin"
+                    disabled
+                    aria-describedby="rx-metformin-meta"
+                  />
+                  <div class="rx-text">
+                    <label class="rx-name" for="rx-metformin"
+                      >Metformin ER 500 mg</label
+                    >
+                    <div class="rx-meta" id="rx-metformin-meta">
+                      Too soon to refill · Available Oct 29
+                    </div>
+                  </div>
+                  <span class="rx-badge rx-badge-wait">Not yet</span>
+                </div>
+              </fieldset>
+
+              <div class="upsell" data-upsell>
+                <svg
+                  class="upsell-icon"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                  aria-hidden="true"
+                >
+                  <circle cx="20" cy="20" r="20" fill="#FFE1CC" />
+                  <path
+                    d="M20 8l9 3v7c0 6.3-3.9 10.5-9 12.7-5.1-2.2-9-6.4-9-12.7v-7z"
+                    fill="#fff"
+                    stroke="#F26B1D"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M20 14v10M15 19h10"
+                    stroke="#F26B1D"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <div class="upsell-text">
+                  <p class="upsell-title">
+                    Add a flu shot to your pickup — $0 with most insurance
+                  </p>
+                  <p class="upsell-sub" data-upsell-sub>
+                    Ages 6 months and up. Takes about 10 minutes while you wait.
+                  </p>
+                </div>
+                <div
+                  class="upsell-btn"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  data-upsell-btn
+                >
+                  Add flu shot to order
+                </div>
+              </div>
+
+              <fieldset class="card pickup">
+                <legend class="pickup-legend">
+                  How do you want to get your order?
+                </legend>
+                <div class="pickup-row">
+                  <input
+                    type="radio"
+                    id="pickup-store"
+                    name="pickup"
+                    value="store"
+                    checked
+                  />
+                  <label for="pickup-store"
+                    >In-store pickup · ready in about 2 hours</label
+                  >
+                  <span class="pickup-store"
+                    >Alderra #4127 · 1880 Magnolia Pkwy ·
+                    <a href="info.html?p=change-store">Change store</a></span
+                  >
+                </div>
+                <div class="pickup-row">
+                  <input
+                    type="radio"
+                    id="pickup-drive"
+                    name="pickup"
+                    value="drive"
+                  />
+                  <label for="pickup-drive">Drive-thru pickup</label>
+                </div>
+                <div class="pickup-row">
+                  <input
+                    type="radio"
+                    id="pickup-delivery"
+                    name="pickup"
+                    value="delivery"
+                  />
+                  <label for="pickup-delivery"
+                    >Delivery · $5.99 (free with Alderra+)</label
+                  >
+                </div>
+              </fieldset>
+
+              <div class="membership" data-membership>
+                <div class="membership-text">
+                  <p class="membership-title">
+                    Save $5.99 on this order with Alderra+
+                  </p>
+                  <p class="membership-sub" data-membership-sub>
+                    Free delivery, 10% off Alderra brand and a $5 reward every
+                    month. Cancel anytime.
+                  </p>
+                </div>
+                <button
+                  class="btn-teal membership-btn"
+                  type="button"
+                  data-membership-btn
+                >
+                  Start free Alderra+ trial
+                </button>
+              </div>
+
+              <p class="fineprint">
+                By selecting Confirm refill, you authorize the pharmacy to bill
+                your insurance on file. Your copay may differ from the estimate
+                shown. Refills of controlled substances may require pharmacist
+                review and can be delayed up to 1 business day. Orders placed
+                after 6 PM are processed the next business day. Prices shown are
+                estimates and do not include applicable taxes. Generic
+                substitution may occur unless your prescriber indicates
+                otherwise.
+                <a href="info.html?p=refill-terms"
+                  >Terms of refill authorization</a
+                >
+                ·
+                <a href="info.html?p=privacy-practices"
+                  >Notice of Privacy Practices</a
+                >
+              </p>
+
+              <div class="actions" data-actions>
+                <p class="order-summary" data-summary aria-live="polite">
+                  1 prescription selected · Est. copay $4.00
+                </p>
+                <div class="action-buttons">
+                  <button class="btn-continue" type="button" data-continue>
+                    Continue shopping
+                  </button>
+                  <button class="btn-confirm" type="submit" data-confirm>
+                    Confirm refill
+                  </button>
+                </div>
+              </div>
+              <p class="form-error" role="alert" data-form-error hidden></p>
+              <div class="confirmed" role="status" data-confirmed hidden>
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  aria-hidden="true"
+                >
+                  <circle cx="14" cy="14" r="14" fill="#0E7C86" />
+                  <path
+                    d="M8 14.5l4 4 8-9"
+                    stroke="#fff"
+                    stroke-width="2.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div>
+                  <p class="confirmed-title">
+                    Refill requested ✓ Ready around 4:30 PM
+                  </p>
+                  <p class="confirmed-sub" data-confirmed-sub>
+                    We'll text you when your order is ready at Alderra #4127.
+                  </p>
+                  <p class="confirmed-ref">
+                    Order number: <span data-order-ref>AP-603184</span>
+                  </p>
+                </div>
+                <a class="confirmed-link" href="info.html?p=order-status"
+                  >View order status</a
+                >
+              </div>
+              <p class="helpline">
+                Questions?
+                <a href="tel:+13525550147">Call your pharmacist</a> at (352)
+                555-0147
+              </p>
+            </form>
+
+            <section class="manage" aria-labelledby="manage-title">
+              <h2 id="manage-title" class="section-title">
+                Manage your prescriptions
+              </h2>
+              <ul class="tile-row">
+                <li>
+                  <a class="tile" href="info.html?p=auto-refill">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                      aria-hidden="true"
+                    >
+                      <circle cx="16" cy="16" r="16" fill="#E8F4F5" />
+                      <path
+                        d="M23 13a7.5 7.5 0 0 0-13.6-2M9 19a7.5 7.5 0 0 0 13.6 2"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M9 7v4.5h4.5M23 25v-4.5h-4.5"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="tile-title">Auto Refill</span
+                    ><span class="tile-sub">Never run out</span></a
+                  >
+                </li>
+                <li>
+                  <a class="tile" href="info.html?p=transfer">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                      aria-hidden="true"
+                    >
+                      <circle cx="16" cy="16" r="16" fill="#E8F4F5" />
+                      <path
+                        d="M8 12h14l-4-4M24 20H10l4 4"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="tile-title">Transfer a prescription</span
+                    ><span class="tile-sub">From another pharmacy</span></a
+                  >
+                </li>
+                <li>
+                  <a class="tile" href="info.html?p=rx-history">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                      aria-hidden="true"
+                    >
+                      <circle cx="16" cy="16" r="16" fill="#E8F4F5" />
+                      <rect
+                        x="10"
+                        y="8"
+                        width="12"
+                        height="16"
+                        rx="2"
+                        fill="none"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M13 13h6M13 17h6M13 21h3"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="tile-title">Prescription history</span
+                    ><span class="tile-sub">Print for taxes or FSA</span></a
+                  >
+                </li>
+                <li>
+                  <a class="tile" href="info.html?p=reminders">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                      aria-hidden="true"
+                    >
+                      <circle cx="16" cy="16" r="16" fill="#E8F4F5" />
+                      <path
+                        d="M16 9a5 5 0 0 0-5 5v4l-2 3h14l-2-3v-4a5 5 0 0 0-5-5zM14 23a2 2 0 0 0 4 0"
+                        stroke="#0E7C86"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="tile-title">Pill reminders</span
+                    ><span class="tile-sub">Texts or app alerts</span></a
+                  >
+                </li>
+              </ul>
+            </section>
+
+            <section class="faq" aria-labelledby="faq-title">
+              <h2 id="faq-title" class="section-title">Refill questions</h2>
+              <details>
+                <summary>When will my refill be ready?</summary>
+                <p>
+                  Most refills are ready in about 2 hours. You'll get a text or
+                  email when your order is ready. Some medicines need to be
+                  ordered and can take 1 to 2 business days.
+                </p>
+              </details>
+              <details>
+                <summary>Can someone else pick up my prescription?</summary>
+                <p>
+                  Yes. The person picking up will need your name and date of
+                  birth, and may be asked for a photo ID.
+                </p>
+              </details>
+              <details>
+                <summary>What does "Too soon to refill" mean?</summary>
+                <p>
+                  Your insurance sets the earliest date a refill can be filled.
+                  We show that date next to the prescription and can remind you
+                  when it's available.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How do I transfer a prescription from another pharmacy?
+                </summary>
+                <p>
+                  Use Transfer a prescription and tell us the medicine and the
+                  other pharmacy's phone number. We'll handle the rest.
+                </p>
+              </details>
+            </section>
+          </section>
+
+          <section
+            class="shop-stub"
+            data-view="shop"
+            aria-labelledby="shop-title"
+            hidden
+          >
+            <h1 id="shop-title" tabindex="-1">Shop</h1>
+            <p>
+              Shopping isn't part of this demo. Your refill selections are
+              saved.
+            </p>
+            <button class="btn-teal" type="button" data-back>
+              ← Back to refill
+            </button>
+          </section>
+        </main>
+
+        <aside class="rail" aria-label="Recommended products and offers">
+          <section class="rail-block" aria-labelledby="rec-title">
+            <div class="rail-head">
+              <h2 id="rec-title" class="rail-title">Recommended for you</h2>
+              <a class="rail-more" href="info.html?p=recommended">See all</a>
+            </div>
+            <ul class="rec-list">
+              <li class="rec-card">
+                <svg
+                  class="rec-img"
+                  width="72"
+                  height="72"
+                  viewBox="0 0 72 72"
+                  role="img"
+                  aria-label="Vitamin D3 bottle"
+                >
+                  <rect width="72" height="72" rx="8" fill="#FFF6E5" />
+                  <rect
+                    x="24"
+                    y="12"
+                    width="24"
+                    height="9"
+                    rx="2"
+                    fill="#0E7C86"
+                  />
+                  <rect
+                    x="21"
+                    y="20"
+                    width="30"
+                    height="42"
+                    rx="7"
+                    fill="#F2B233"
+                  />
+                  <rect
+                    x="24"
+                    y="32"
+                    width="24"
+                    height="18"
+                    rx="2"
+                    fill="#fff"
+                  />
+                  <text
+                    x="36"
+                    y="44.5"
+                    text-anchor="middle"
+                    font-family="Helvetica, Arial, sans-serif"
+                    font-size="8"
+                    font-weight="700"
+                    fill="#8A3B00"
+                  >
+                    D3
+                  </text>
+                </svg>
+                <div class="rec-info">
+                  <a class="rec-name" href="info.html?p=vitamin-d3"
+                    >Alderra Vitamin D3 2000 IU Softgels, 120 ct</a
+                  >
+                  <span class="stars" role="img" aria-label="Rated 4.6 out of 5"
+                    >★★★★★ <span class="reviews">(812)</span></span
+                  >
+                  <span class="price">$8.49 <s>$11.29</s></span>
+                </div>
+                <button
+                  class="btn-add"
+                  type="button"
+                  data-add
+                  aria-label="Add Alderra Vitamin D3 to cart"
+                >
+                  Add
+                </button>
+              </li>
+              <li class="rec-card">
+                <svg
+                  class="rec-img"
+                  width="72"
+                  height="72"
+                  viewBox="0 0 72 72"
+                  role="img"
+                  aria-label="Allergy relief box"
+                >
+                  <rect width="72" height="72" rx="8" fill="#EEF2FB" />
+                  <path d="M16 22l8-8h32v40l-8 8H16z" fill="#C9D4F2" />
+                  <rect
+                    x="16"
+                    y="22"
+                    width="32"
+                    height="40"
+                    fill="#fff"
+                    stroke="#5367B5"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M48 22l8-8M48 62l8-8"
+                    stroke="#5367B5"
+                    stroke-width="2"
+                  />
+                  <rect x="16" y="30" width="32" height="10" fill="#5367B5" />
+                  <circle cx="32" cy="51" r="5" fill="#F26B1D" />
+                </svg>
+                <div class="rec-info">
+                  <a class="rec-name" href="info.html?p=allergy"
+                    >Allergy Relief 24 Hour Tablets, 30 ct</a
+                  >
+                  <span class="stars" role="img" aria-label="Rated 4.4 out of 5"
+                    >★★★★☆ <span class="reviews">(1,204)</span></span
+                  >
+                  <span class="price">$11.99</span>
+                </div>
+                <button
+                  class="btn-add"
+                  type="button"
+                  data-add
+                  aria-label="Add Allergy Relief 24 Hour Tablets to cart"
+                >
+                  Add
+                </button>
+              </li>
+              <li class="rec-card">
+                <svg
+                  class="rec-img"
+                  width="72"
+                  height="72"
+                  viewBox="0 0 72 72"
+                  role="img"
+                  aria-label="Digital thermometer"
+                >
+                  <rect width="72" height="72" rx="8" fill="#EAF6F1" />
+                  <g transform="rotate(-35 36 36)">
+                    <rect
+                      x="30"
+                      y="8"
+                      width="12"
+                      height="52"
+                      rx="6"
+                      fill="#fff"
+                      stroke="#2F8F6B"
+                      stroke-width="2"
+                    />
+                    <rect
+                      x="33"
+                      y="16"
+                      width="6"
+                      height="16"
+                      rx="1.5"
+                      fill="#B9E3D2"
+                    />
+                    <rect
+                      x="34.5"
+                      y="52"
+                      width="3"
+                      height="10"
+                      rx="1.5"
+                      fill="#9AA5A1"
+                    />
+                    <circle cx="36" cy="40" r="2.6" fill="#2F8F6B" />
+                  </g>
+                </svg>
+                <div class="rec-info">
+                  <a class="rec-name" href="info.html?p=thermometer"
+                    >Digital Thermometer, 10-Second Read</a
+                  >
+                  <span class="stars" role="img" aria-label="Rated 4.2 out of 5"
+                    >★★★★☆ <span class="reviews">(396)</span></span
+                  >
+                  <span class="price">$9.99</span>
+                </div>
+                <button
+                  class="btn-add"
+                  type="button"
+                  data-add
+                  aria-label="Add Digital Thermometer to cart"
+                >
+                  Add
+                </button>
+              </li>
+              <li class="rec-card">
+                <svg
+                  class="rec-img"
+                  width="72"
+                  height="72"
+                  viewBox="0 0 72 72"
+                  role="img"
+                  aria-label="Weekly pill organizer"
+                >
+                  <rect width="72" height="72" rx="8" fill="#F7EEF8" />
+                  <rect
+                    x="8"
+                    y="26"
+                    width="56"
+                    height="22"
+                    rx="4"
+                    fill="#fff"
+                    stroke="#8A4C99"
+                    stroke-width="2"
+                  />
+                  <g fill="#E3C4EA">
+                    <rect x="11" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="18.6" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="26.2" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="33.8" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="41.4" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="49" y="29" width="5.6" height="16" rx="1.5" />
+                    <rect x="56.6" y="29" width="5.6" height="16" rx="1.5" />
+                  </g>
+                  <circle cx="21.4" cy="37" r="2" fill="#F26B1D" />
+                  <circle cx="36.6" cy="37" r="2" fill="#0E7C86" />
+                  <circle cx="51.8" cy="37" r="2" fill="#F2B233" />
+                </svg>
+                <div class="rec-info">
+                  <a class="rec-name" href="info.html?p=pill-organizer"
+                    >7-Day Pill Organizer, Large</a
+                  >
+                  <span class="stars" role="img" aria-label="Rated 4.7 out of 5"
+                    >★★★★★ <span class="reviews">(2,031)</span></span
+                  >
+                  <span class="price">$4.99</span>
+                </div>
+                <button
+                  class="btn-add"
+                  type="button"
+                  data-add
+                  aria-label="Add 7-Day Pill Organizer to cart"
+                >
+                  Add
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <div class="ad-slot">
+            <span class="ad-label">Sponsored</span>
+            <a
+              class="ad-tile"
+              href="https://ads.example.net/glucoboost?src=alderra"
+              target="_blank"
+              rel="sponsored noopener"
+            >
+              <span class="ad-brand">GlucoBoost</span>
+              <span class="ad-copy"
+                >Steady energy, every day. Try a free sample.</span
+              >
+              <svg
+                class="ad-art"
+                width="120"
+                height="104"
+                viewBox="0 0 120 104"
+                aria-hidden="true"
+              >
+                <ellipse
+                  cx="60"
+                  cy="96"
+                  rx="44"
+                  ry="6"
+                  fill="rgba(0,0,0,.18)"
+                />
+                <rect
+                  x="30"
+                  y="14"
+                  width="60"
+                  height="14"
+                  rx="3"
+                  fill="#FFFFFF"
+                />
+                <rect
+                  x="26"
+                  y="26"
+                  width="68"
+                  height="68"
+                  rx="12"
+                  fill="#FFD166"
+                />
+                <rect x="26" y="44" width="68" height="30" fill="#FFFFFF" />
+                <text
+                  x="60"
+                  y="64"
+                  text-anchor="middle"
+                  font-family="Helvetica, Arial, sans-serif"
+                  font-size="13"
+                  font-weight="700"
+                  fill="#5A2D82"
+                >
+                  GLUCO
+                </text>
+                <circle cx="100" cy="20" r="12" fill="#FF6B9A" />
+                <text
+                  x="100"
+                  y="24"
+                  text-anchor="middle"
+                  font-family="Helvetica, Arial, sans-serif"
+                  font-size="9"
+                  font-weight="700"
+                  fill="#fff"
+                >
+                  FREE
+                </text>
+              </svg>
+              <span class="ad-text"
+                >GlucoBoost — try a free sample ·
+                <span class="ad-cta">Learn more</span></span
+              >
+            </a>
+          </div>
+
+          <a class="weekly-tile" href="info.html?p=weekly-ad">
+            <span class="weekly-kicker">Weekly Ad · Oct 20–26</span>
+            <span class="weekly-title">Up to 50% off cold and flu</span>
+            <span class="weekly-sub"
+              >Plus BOGO 50% on vitamins with Alderra+</span
+            >
+            <span class="weekly-cta">View weekly ad ›</span>
+            <svg
+              class="weekly-art"
+              width="96"
+              height="80"
+              viewBox="0 0 96 80"
+              aria-hidden="true"
+            >
+              <rect
+                x="10"
+                y="10"
+                width="54"
+                height="64"
+                rx="4"
+                fill="#fff"
+                transform="rotate(-8 37 42)"
+              />
+              <rect
+                x="30"
+                y="6"
+                width="54"
+                height="64"
+                rx="4"
+                fill="#fff"
+                stroke="#F3D2B5"
+              />
+              <rect x="38" y="16" width="38" height="8" rx="2" fill="#F26B1D" />
+              <rect
+                x="38"
+                y="30"
+                width="16"
+                height="16"
+                rx="2"
+                fill="#9FD6DB"
+              />
+              <rect
+                x="58"
+                y="30"
+                width="18"
+                height="16"
+                rx="2"
+                fill="#FFD9C7"
+              />
+              <rect x="38" y="52" width="38" height="4" rx="2" fill="#E6E6E6" />
+              <rect x="38" y="60" width="26" height="4" rx="2" fill="#E6E6E6" />
+            </svg>
+          </a>
+
+          <section class="rail-block hours" aria-labelledby="hours-title">
+            <h2 id="hours-title" class="rail-title">
+              Pharmacy hours · Store #4127
+            </h2>
+            <dl class="hours-list">
+              <div>
+                <dt>Mon–Fri</dt>
+                <dd>8 AM – 9 PM</dd>
+              </div>
+              <div>
+                <dt>Saturday</dt>
+                <dd>9 AM – 6 PM</dd>
+              </div>
+              <div>
+                <dt>Sunday</dt>
+                <dd>10 AM – 6 PM</dd>
+              </div>
+              <div>
+                <dt>Lunch break</dt>
+                <dd>1:30 – 2 PM</dd>
+              </div>
+            </dl>
+            <a class="rail-more" href="info.html?p=store-details"
+              >Store details and directions</a
+            >
+          </section>
+        </aside>
+      </div>
+
+      <section class="strip" aria-labelledby="strip-title">
+        <div class="strip-head">
+          <h2 id="strip-title" class="section-title">Flu season essentials</h2>
+          <a class="rail-more" href="info.html?p=cold-flu"
+            >Shop all cold and flu</a
+          >
+        </div>
+        <ul class="strip-list">
+          <li class="strip-card">
+            <span class="deal-tag">Buy 1, get 1 50%</span>
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Tissue box"
+            >
+              <rect width="120" height="96" rx="8" fill="#F1F6FB" />
+              <path d="M28 40h64v36H28z" fill="#8FB8DE" />
+              <path d="M28 40l10-10h64l-10 10z" fill="#B7D2EC" />
+              <path d="M92 40l10-10v36l-10 10z" fill="#6E9DC9" />
+              <path
+                d="M52 34c4-12 12-14 16-12-2 6-8 10-16 12z"
+                fill="#fff"
+                stroke="#D5E3F0"
+              />
+              <circle cx="46" cy="58" r="6" fill="#fff" opacity=".7" />
+              <circle cx="66" cy="62" r="4" fill="#fff" opacity=".7" />
+            </svg>
+            <a class="strip-name" href="info.html?p=tissues"
+              >Soft Facial Tissues with Lotion, 3 boxes</a
+            >
+            <span class="price">$6.49</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add Soft Facial Tissues to cart"
+            >
+              Add
+            </button>
+          </li>
+          <li class="strip-card">
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Cough syrup bottle"
+            >
+              <rect width="120" height="96" rx="8" fill="#FBF0EC" />
+              <rect
+                x="50"
+                y="12"
+                width="20"
+                height="10"
+                rx="2"
+                fill="#7A2E1D"
+              />
+              <path
+                d="M46 22h28l4 8v50a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V30z"
+                fill="#C2452D"
+              />
+              <rect x="45" y="42" width="30" height="24" rx="2" fill="#fff" />
+              <path
+                d="M50 50h20M50 56h14"
+                stroke="#C2452D"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <a class="strip-name" href="info.html?p=cough-syrup"
+              >Nighttime Cough and Cold Relief, 8 fl oz</a
+            >
+            <span class="price">$9.79</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add Nighttime Cough and Cold Relief to cart"
+            >
+              Add
+            </button>
+          </li>
+          <li class="strip-card">
+            <span class="deal-tag deal-sponsored">Sponsored</span>
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Zinc lozenges pouch"
+            >
+              <rect width="120" height="96" rx="8" fill="#F2F7EC" />
+              <path d="M36 18h48l-4 62H40z" fill="#6BA43A" />
+              <path d="M36 18h48v8H36z" fill="#4F7F27" />
+              <circle cx="60" cy="52" r="13" fill="#FFF3B0" />
+              <text
+                x="60"
+                y="56"
+                text-anchor="middle"
+                font-family="Helvetica, Arial, sans-serif"
+                font-size="10"
+                font-weight="700"
+                fill="#4F7F27"
+              >
+                Zn
+              </text>
+            </svg>
+            <a class="strip-name" href="info.html?p=zinc"
+              >ZincGuard Lozenges, Honey Lemon, 60 ct</a
+            >
+            <span class="price">$7.99</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add ZincGuard Lozenges to cart"
+            >
+              Add
+            </button>
+          </li>
+          <li class="strip-card">
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Hand sanitizer"
+            >
+              <rect width="120" height="96" rx="8" fill="#EEF8F8" />
+              <rect x="54" y="10" width="12" height="8" fill="#0E7C86" />
+              <path d="M50 18h28v6H50z" fill="#0E7C86" />
+              <path d="M66 18h14v3H66z" fill="#0E7C86" />
+              <rect
+                x="44"
+                y="26"
+                width="32"
+                height="56"
+                rx="8"
+                fill="#BFE7EA"
+                stroke="#0E7C86"
+                stroke-width="2"
+              />
+              <rect x="48" y="44" width="24" height="20" rx="2" fill="#fff" />
+              <path d="M60 48c-4 5-4 8 0 10 4-2 4-5 0-10z" fill="#0E7C86" />
+            </svg>
+            <a class="strip-name" href="info.html?p=sanitizer"
+              >Alderra Hand Sanitizer Gel, 12 oz</a
+            >
+            <span class="price">$3.99</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add Alderra Hand Sanitizer Gel to cart"
+            >
+              Add
+            </button>
+          </li>
+          <li class="strip-card">
+            <span class="deal-tag">2 for $20</span>
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Pain reliever bottle"
+            >
+              <rect width="120" height="96" rx="8" fill="#FDF3E7" />
+              <rect
+                x="46"
+                y="14"
+                width="28"
+                height="12"
+                rx="3"
+                fill="#fff"
+                stroke="#D9C2A7"
+              />
+              <rect
+                x="42"
+                y="24"
+                width="36"
+                height="58"
+                rx="8"
+                fill="#2E5AA8"
+              />
+              <rect x="45" y="40" width="30" height="24" rx="2" fill="#fff" />
+              <path
+                d="M52 52h16"
+                stroke="#E4572E"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <a class="strip-name" href="info.html?p=pain-reliever"
+              >Pain Reliever Extra Strength, 100 caplets</a
+            >
+            <span class="price">$10.49</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add Pain Reliever Extra Strength to cart"
+            >
+              Add
+            </button>
+          </li>
+          <li class="strip-card">
+            <svg
+              class="strip-img"
+              width="120"
+              height="96"
+              viewBox="0 0 120 96"
+              role="img"
+              aria-label="Cool mist humidifier"
+            >
+              <rect width="120" height="96" rx="8" fill="#F0F4F8" />
+              <path
+                d="M60 22c-14 0-22 8-22 22v24a10 10 0 0 0 10 10h24a10 10 0 0 0 10-10V44c0-14-8-22-22-22z"
+                fill="#fff"
+                stroke="#8AA0B5"
+                stroke-width="2"
+              />
+              <rect
+                x="44"
+                y="60"
+                width="32"
+                height="10"
+                rx="5"
+                fill="#BFD7EA"
+              />
+              <path
+                d="M58 18c-3-4 1-7 0-10M64 18c-3-4 1-7 0-10"
+                stroke="#BFD7EA"
+                stroke-width="2.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <circle cx="60" cy="44" r="6" fill="#0E7C86" />
+            </svg>
+            <a class="strip-name" href="info.html?p=humidifier"
+              >Cool Mist Humidifier, 1 gallon</a
+            >
+            <span class="price">$34.99</span>
+            <button
+              class="btn-add btn-add-wide"
+              type="button"
+              data-add
+              aria-label="Add Cool Mist Humidifier to cart"
+            >
+              Add
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="articles" aria-labelledby="articles-title">
+        <h2 id="articles-title" class="section-title">Health and wellness</h2>
+        <ul class="article-list">
+          <li>
+            <a class="article" href="info.html?p=article-flu">
+              <span class="article-art art-coral" aria-hidden="true"
+                ><svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="22" fill="#fff" opacity=".85" />
+                  <path
+                    d="M32 18v28M18 32h28"
+                    stroke="#E4572E"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+              <span class="article-kicker">Flu season</span>
+              <span class="article-title"
+                >Flu shot or not? 6 questions to ask your pharmacist</span
+              >
+              <span class="article-meta">4 min read</span></a
+            >
+          </li>
+          <li>
+            <a class="article" href="info.html?p=article-sleep">
+              <span class="article-art art-indigo" aria-hidden="true"
+                ><svg width="64" height="64" viewBox="0 0 64 64">
+                  <path
+                    d="M40 12a20 20 0 1 0 12 30A16 16 0 0 1 40 12z"
+                    fill="#fff"
+                    opacity=".9"
+                  />
+                  <circle cx="20" cy="16" r="2" fill="#fff" />
+                  <circle cx="48" cy="24" r="1.5" fill="#fff" /></svg
+              ></span>
+              <span class="article-kicker">Sleep</span>
+              <span class="article-title"
+                >Fall back without falling behind on sleep</span
+              >
+              <span class="article-meta">3 min read</span></a
+            >
+          </li>
+          <li>
+            <a class="article" href="info.html?p=article-bp">
+              <span class="article-art art-teal" aria-hidden="true"
+                ><svg width="64" height="64" viewBox="0 0 64 64">
+                  <path
+                    d="M32 52S10 38 10 24a11 11 0 0 1 22-2 11 11 0 0 1 22 2c0 14-22 28-22 28z"
+                    fill="#fff"
+                    opacity=".9"
+                  />
+                  <path
+                    d="M16 32h10l4-8 5 14 4-6h9"
+                    stroke="#0E7C86"
+                    stroke-width="3"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <span class="article-kicker">Heart health</span>
+              <span class="article-title"
+                >Checking your blood pressure at home: a simple routine</span
+              >
+              <span class="article-meta">5 min read</span></a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section class="plus-band" aria-labelledby="plus-band-title">
+        <div class="plus-band-copy">
+          <p class="plus-band-kicker">Alderra+ · 30 days free</p>
+          <h2 id="plus-band-title" class="plus-band-title">
+            Members saved an average of $212 last year
+          </h2>
+          <ul class="plus-band-perks">
+            <li>Free same-day delivery on orders over $10</li>
+            <li>10% off Alderra brand health products</li>
+            <li>$5 reward every month you stay a member</li>
+          </ul>
+        </div>
+        <div class="plus-band-actions">
+          <a class="hero-cta cta-white" href="info.html?p=alderra-plus"
+            >Start free trial</a
+          >
+          <a class="plus-band-link" href="info.html?p=alderra-plus-terms"
+            >See terms</a
+          >
+        </div>
+        <svg
+          class="plus-band-art"
+          width="220"
+          height="150"
+          viewBox="0 0 220 150"
+          aria-hidden="true"
+        >
+          <circle cx="150" cy="80" r="70" fill="rgba(255,255,255,.08)" />
+          <rect
+            x="40"
+            y="38"
+            width="120"
+            height="84"
+            rx="10"
+            fill="#fff"
+            transform="rotate(-10 100 80)"
+          />
+          <rect
+            x="40"
+            y="38"
+            width="120"
+            height="26"
+            rx="10"
+            fill="#F26B1D"
+            transform="rotate(-10 100 80)"
+          />
+          <rect
+            x="74"
+            y="46"
+            width="120"
+            height="84"
+            rx="10"
+            fill="#F6FBFB"
+            transform="rotate(6 134 88)"
+          />
+          <rect
+            x="74"
+            y="46"
+            width="120"
+            height="26"
+            rx="10"
+            fill="#0B666E"
+            transform="rotate(6 134 88)"
+          />
+          <text
+            x="96"
+            y="70"
+            font-family="Helvetica, Arial, sans-serif"
+            font-size="13"
+            font-weight="700"
+            fill="#fff"
+            transform="rotate(6 134 88)"
+          >
+            Alderra+
+          </text>
+          <rect
+            x="92"
+            y="96"
+            width="70"
+            height="7"
+            rx="3.5"
+            fill="#C9D9DB"
+            transform="rotate(6 134 88)"
+          />
+          <rect
+            x="92"
+            y="110"
+            width="44"
+            height="7"
+            rx="3.5"
+            fill="#C9D9DB"
+            transform="rotate(6 134 88)"
+          />
+        </svg>
+      </section>
+
+      <section class="newsletter" aria-labelledby="news-title">
+        <div class="newsletter-copy">
+          <h2 id="news-title" class="newsletter-title">
+            Get deals and health tips in your inbox
+          </h2>
+          <p class="newsletter-sub">
+            Sign up and get a $3 off $15 coupon on your next order.
+          </p>
+        </div>
+        <form class="newsletter-form" action="#" novalidate data-newsletter>
+          <label class="visually-hidden" for="news-email">Email address</label>
+          <input
+            id="news-email"
+            type="email"
+            name="email"
+            placeholder="Email address"
+            autocomplete="email"
+          />
+          <button class="btn-teal" type="submit">Sign up</button>
+          <p class="newsletter-done" role="status" data-newsletter-done hidden>
+            Thanks! This is a demo, so no email was sent.
+          </p>
+        </form>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap footer-cols">
+        <section aria-labelledby="f-pharmacy">
+          <h2 id="f-pharmacy">Pharmacy and health</h2>
+          <ul>
+            <li><a href="refill.html">Refill prescriptions</a></li>
+            <li><a href="info.html?p=transfer">Transfer prescriptions</a></li>
+            <li><a href="info.html?p=auto-refill">Auto Refill</a></li>
+            <li><a href="info.html?p=vaccines">Vaccines</a></li>
+            <li><a href="info.html?p=clinic">Walk-in clinic</a></li>
+            <li><a href="info.html?p=drug-info">Drug information</a></li>
+            <li><a href="info.html?p=insurance">Insurance we accept</a></li>
+            <li><a href="info.html?p=rx-savings">Prescription savings</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="f-shop">
+          <h2 id="f-shop">Shop</h2>
+          <ul>
+            <li><a href="info.html?p=weekly-ad">Weekly Ad</a></li>
+            <li><a href="info.html?p=coupons">Digital coupons</a></li>
+            <li><a href="info.html?p=alderra-brand">Alderra brand</a></li>
+            <li><a href="info.html?p=photo">Photo</a></li>
+            <li><a href="info.html?p=gift-cards">Gift cards</a></li>
+            <li><a href="info.html?p=same-day">Same-day delivery</a></li>
+            <li><a href="info.html?p=alderra-plus">Alderra+</a></li>
+            <li><a href="info.html?p=rewards">Rewards</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="f-help">
+          <h2 id="f-help">Customer service</h2>
+          <ul>
+            <li><a href="info.html?p=contact">Contact us</a></li>
+            <li><a href="info.html?p=store-locator">Store locator</a></li>
+            <li><a href="info.html?p=accessibility">Accessibility</a></li>
+            <li><a href="info.html?p=order-status">Order status</a></li>
+            <li><a href="info.html?p=shipping">Shipping</a></li>
+            <li><a href="info.html?p=returns">Returns</a></li>
+            <li><a href="info.html?p=recalls">Product recalls</a></li>
+            <li><a href="info.html?p=faq">FAQs</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="f-about">
+          <h2 id="f-about">About Alderra</h2>
+          <ul>
+            <li><a href="info.html?p=about">About us</a></li>
+            <li><a href="info.html?p=careers">Careers</a></li>
+            <li><a href="info.html?p=newsroom">Newsroom</a></li>
+            <li><a href="info.html?p=community">Community</a></li>
+            <li><a href="info.html?p=suppliers">Suppliers</a></li>
+            <li><a href="info.html?p=sustainability">Sustainability</a></li>
+            <li><a href="info.html?p=privacy">Privacy</a></li>
+            <li><a href="info.html?p=terms">Terms</a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="wrap footer-legal">
+        <p class="footer-disclaimer">
+          Alderra Pharmacy is a fictional demo site built for Gator Hack V. No
+          real orders.
+        </p>
+        <p class="footer-small">
+          © 2026 Alderra Pharmacy (fictional) ·
+          <a href="info.html?p=privacy-practices"
+            >Notice of Privacy Practices</a
+          >
+          · <a href="info.html?p=privacy">Privacy policy</a> ·
+          <button class="linklike" type="button" data-cookie-settings>
+            Cookie settings
+          </button>
+        </p>
+      </div>
+    </footer>
+
+    <div
+      class="cookie"
+      role="region"
+      aria-label="Cookie consent"
+      data-cookie
+      hidden
+    >
+      <div class="cookie-inner">
+        <div class="cookie-text">
+          <p class="cookie-title">We value your privacy</p>
+          <p>
+            We use cookies and similar technologies to run this site, remember
+            your preferences, measure how it is used and show you personalized
+            offers from Alderra and our partners. Select "Accept all" to agree,
+            or "Manage preferences" to choose. You can change your choices at
+            any time in Cookie settings.
+            <a href="info.html?p=privacy">Privacy policy</a>
+          </p>
+          <div class="cookie-prefs" data-cookie-prefs hidden>
+            <label
+              ><input type="checkbox" checked disabled /> Strictly necessary
+              (always on)</label
+            >
+            <label
+              ><input type="checkbox" data-pref="analytics" /> Analytics</label
+            >
+            <label
+              ><input type="checkbox" data-pref="ads" /> Personalized
+              offers</label
+            >
+          </div>
+        </div>
+        <div class="cookie-actions">
+          <button
+            class="btn-teal cookie-accept"
+            type="button"
+            data-cookie-accept
+          >
+            Accept all
+          </button>
+          <button
+            class="btn-outline cookie-manage"
+            type="button"
+            data-cookie-manage
+          >
+            Manage preferences
+          </button>
+          <button
+            class="linklike cookie-reject"
+            type="button"
+            data-cookie-reject
+          >
+            Reject non-essential
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat" data-chat>
+      <button
+        class="chat-bubble"
+        type="button"
+        aria-label="Chat with Ally, our virtual assistant"
+        aria-expanded="false"
+        aria-controls="chat-panel"
+        data-chat-bubble
+      >
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <path
+            d="M5 6.5A3.5 3.5 0 0 1 8.5 3h11A3.5 3.5 0 0 1 23 6.5v8a3.5 3.5 0 0 1-3.5 3.5H12l-5 4.5V18A3.5 3.5 0 0 1 5 14.5z"
+            fill="#fff"
+          />
+          <circle cx="10" cy="10.5" r="1.5" fill="#0E7C86" />
+          <circle cx="14" cy="10.5" r="1.5" fill="#0E7C86" />
+          <circle cx="18" cy="10.5" r="1.5" fill="#0E7C86" />
+        </svg>
+        <span class="chat-badge" aria-hidden="true">1</span>
+      </button>
+      <section
+        class="chat-panel"
+        id="chat-panel"
+        role="dialog"
+        aria-label="Ally, virtual assistant"
+        data-chat-panel
+        hidden
+      >
+        <header class="chat-head">
+          <span class="chat-avatar" aria-hidden="true">A</span>
+          <span class="chat-name"
+            >Ally · Virtual assistant<span class="chat-status"
+              >Usually replies instantly</span
+            ></span
+          >
+          <button
+            class="chat-min"
+            type="button"
+            aria-label="Minimize chat"
+            data-chat-min
+          >
+            –
+          </button>
+        </header>
+        <div class="chat-log" data-chat-log aria-live="polite">
+          <p class="chat-day">Today</p>
+          <div class="chat-typing" data-chat-typing aria-label="Ally is typing">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="chat-chips" data-chat-chips hidden>
+          <button type="button" data-chip>Refill status</button>
+          <button type="button" data-chip>Flu shots</button>
+          <button type="button" data-chip>Alderra+ savings</button>
+        </div>
+        <form class="chat-input" action="#" data-chat-form>
+          <label class="visually-hidden" for="chat-msg">Message</label>
+          <input
+            id="chat-msg"
+            type="text"
+            placeholder="Type a message…"
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11.5 21 3l-7.5 18-2.5-7.5z" fill="currentColor" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <div
+      class="signup-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signup-title"
+      data-signup
+      hidden
+    >
+      <div class="signup-box">
+        <button
+          class="signup-close"
+          type="button"
+          aria-label="Close"
+          data-signup-close
+        >
+          ×
+        </button>
+        <p class="signup-kicker">Never miss a refill</p>
+        <h2 id="signup-title">Get refill reminders by text</h2>
+        <p>
+          We'll text you when a refill is due and when your order is ready.
+          Message and data rates may apply.
+        </p>
+        <form action="#" novalidate data-signup-form>
+          <label for="signup-phone">Mobile number</label>
+          <input
+            id="signup-phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="(555) 555-0100"
+          />
+          <button class="btn-teal" type="submit">Sign me up</button>
+        </form>
+        <button class="linklike" type="button" data-signup-close>
+          No thanks
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+  </body>
+</html>
