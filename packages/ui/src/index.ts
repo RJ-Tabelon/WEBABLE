@@ -23,10 +23,12 @@ export {
 export {
   CheckGlyph,
   FitArrow,
+  LogoMark,
   Mark,
   StatusShape,
   type CheckGlyphProps,
   type FitArrowProps,
+  type LogoMarkProps,
   type MarkProps,
   type StatusShapeProps,
   type StatusState,

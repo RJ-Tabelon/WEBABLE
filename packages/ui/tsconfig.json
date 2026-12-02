@@ -1,11 +1,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "composite": false,
-    "jsx": "react-jsx",
     "target": "ES2022",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": []
+    "jsx": "react-jsx",
+    "noUncheckedIndexedAccess": true
   },
   "include": ["src"]
 }
