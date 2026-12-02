@@ -1,0 +1,906 @@
+/*
+ * Web shells: skip link, site header and footer (Reading density), app frame
+ * (Working density), task frame (Task density).
+ * Tokens only.
+ */
+
+/* ---------- Skip link ---------- */
+
+.wa-skip {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(var(--control-md), var(--target-min));
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--action);
+  color: var(--on-action);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  text-decoration: none;
+  translate: 0 calc(-100% - var(--space-4));
+}
+.wa-skip:focus {
+  translate: 0 0;
+}
+
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* A page's h1 (or a linked fragment) receives focus after a route change
+   (RouteFocus) or a toast; it is a starting point, not a control, so it
+   draws no ring. */
+main h1[tabindex='-1']:focus,
+[data-route-focus]:focus {
+  outline: none;
+}
+
+/* ---------- Shared page container ---------- */
+
+/* The one content edge: site header, footer, site pages and the calm frame
+   (sign-in, connect) all use it, so the chrome never jumps between them. */
+.wa-container,
+.wa-shell-container {
+  inline-size: 100%;
+  max-inline-size: calc(var(--w-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Site frame ---------- */
+
+/*
+ * The public site is pure white, with warm-grey cards and hairlines (after
+ * x.ai and vercel.com). These tokens only exist inside the site frame; the
+ * app, Tune and the extension keep the paper canvas.
+ */
+.wa-site {
+  --canvas: #ffffff;
+  --header-bg: rgb(255 255 255 / 0.84);
+  --m-card: #f6f6f3;
+  --m-card-2: #efeee9;
+  --m-hair: #e7e6e1;
+  --m-soft: #efeee9;
+  --m-soft-hover: #e5e4de;
+  --m-chrome: #f4f4f1;
+  --m-shadow:
+    0 0 0 1px rgb(20 20 18 / 0.07), 0 1px 2px rgb(20 20 18 / 0.04),
+    0 24px 48px -16px rgb(24 32 24 / 0.2);
+
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: var(--canvas);
+}
+
+:root[data-theme='dark'] .wa-site {
+  --canvas: #111110;
+  --header-bg: rgb(17 17 16 / 0.84);
+  --m-card: #1a1a18;
+  --m-card-2: #22221f;
+  --m-hair: #2a2a26;
+  --m-soft: #24241f;
+  --m-soft-hover: #2e2e29;
+  --m-chrome: #1d1d1a;
+  --m-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px -16px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .wa-site {
+    --canvas: #111110;
+    --header-bg: rgb(17 17 16 / 0.84);
+    --m-card: #1a1a18;
+    --m-card-2: #22221f;
+    --m-hair: #2a2a26;
+    --m-soft: #24241f;
+    --m-soft-hover: #2e2e29;
+    --m-chrome: #1d1d1a;
+    --m-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px -16px rgb(0 0 0 / 0.7);
+  }
+}
+
+.wa-site__main {
+  flex: 1 0 auto;
+}
+
+/* ---------- Site header (§7.8) ---------- */
+
+/*
+ * Exported for other headers (the app's calm frame): .wa-shell-container for
+ * the content edge, .wa-nav-link for header links (16 / medium, secondary ink,
+ * no underline, 44 px hit), and useScrolledAttr() for [data-scrolled].
+ */
+
+.wa-site-header {
+  /* Breakpoints are container queries in em, so they follow the person's text
+     scale (--wa-text-scale sizes the root font) as well as browser zoom. */
+  container: wa-header / inline-size;
+  position: relative;
+  z-index: var(--z-header);
+  border-block-end: var(--bw-hair) solid transparent;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(var(--blur-header));
+  backdrop-filter: blur(var(--blur-header));
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+/* Sticky only when there is room: at 400% zoom it scrolls away with the page. */
+@media (min-height: 37.5em) {
+  .wa-site-header {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+.wa-site-header[data-scrolled] {
+  border-block-end-color: var(--m-hair, var(--line));
+}
+
+/* Header actions are pills: Sign in on a soft fill, the one ink action beside it. */
+.wa-site-header .wa-btn--md {
+  --_px: 1.125rem;
+}
+.wa-site-header__sign-in.wa-btn--ghost {
+  background: var(--m-soft, var(--surface-tonal));
+}
+@media (hover: hover) and (pointer: fine) {
+  .wa-site-header__sign-in.wa-btn--ghost:hover {
+    background: var(--m-soft-hover, var(--surface-hover));
+  }
+}
+
+.wa-site-header__inner {
+  display: flex;
+  /* At a large text scale the row wraps instead of scrolling sideways. The
+     actions sit at the end (auto margin), so the gap is only a minimum; the
+     brand's own padding already keeps it clear of them. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+  min-block-size: var(--header-h);
+}
+
+.wa-site-header__brand,
+.wa-app__brand,
+.wa-site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(var(--control-md), var(--target-min));
+  margin-inline-start: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wa-site-header__nav {
+  display: none;
+}
+
+.wa-site-header__nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.wa-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(var(--control-md), var(--target-min));
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-2);
+  color: var(--ink-2);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  text-decoration: none;
+  transition:
+    color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-nav-link:hover {
+    color: var(--ink);
+  }
+}
+.wa-nav-link:active {
+  background: var(--surface-press);
+  color: var(--ink);
+}
+.wa-nav-link[aria-current='page'] {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.wa-site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.wa-site-header__sign-in,
+.wa-site-header__cta {
+  display: none;
+}
+
+.wa-site-header__menu {
+  --_px: var(--space-3);
+  margin-inline-end: calc(-1 * var(--space-3));
+}
+
+/* Below 30em: a 48 px icon-only Menu. Its word stays as the accessible name.
+   Its padding hangs into the gutter (the glyph, 20, ends near the text edge)
+   so the word and Menu share one row even at 2x text on 320 px, but never so
+   far that the focus ring would leave the window. */
+@container wa-header (max-width: 29.99em) {
+  .wa-site-header__menu {
+    inline-size: max(var(--control-lg), var(--target-min));
+    padding: 0;
+    margin-inline-end: calc(
+      -1 *
+        min(
+          (max(var(--control-lg), var(--target-min)) - 1.25rem) / 2,
+          var(--gutter) - var(--focus-width) - var(--focus-offset) - 1px
+        )
+    );
+  }
+  .wa-site-header__menu .wa-btn__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container wa-header (min-width: 30em) {
+  .wa-site-header__cta {
+    display: inline-flex;
+  }
+}
+
+@container wa-header (min-width: 64em) {
+  .wa-site-header__nav {
+    display: block;
+    margin-inline-start: var(--space-6);
+  }
+  .wa-site-header__sign-in {
+    display: inline-flex;
+  }
+  .wa-site-header__menu {
+    display: none;
+  }
+}
+
+/* Menu sheet rows: 56 tall, 20 / medium, hairlines between. */
+.wa-menu-list {
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.wa-menu-list > li {
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+
+.wa-menu-list__link {
+  display: flex;
+  align-items: center;
+  min-block-size: max(var(--row-min), var(--target-min));
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-2);
+  color: var(--ink);
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-title);
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-menu-list__link:hover {
+    background: var(--surface-hover);
+  }
+}
+.wa-menu-list__link:active {
+  background: var(--surface-press);
+}
+.wa-menu-list__link[aria-current='page'] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Site footer (§7.10) ---------- */
+
+.wa-site-footer {
+  container: wa-footer / inline-size;
+  padding-block: var(--space-16) var(--space-10);
+  border-block-start: var(--bw-hair) solid var(--m-hair, var(--line));
+  background: var(--canvas);
+}
+
+.wa-site-footer__inner,
+.wa-site-footer__legal {
+  max-inline-size: calc(var(--w-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wa-site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10) var(--space-6);
+}
+
+.wa-site-footer__lead {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.wa-site-footer__honesty {
+  max-inline-size: 22rem;
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-3);
+}
+
+.wa-site-footer__heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink);
+}
+
+.wa-site-footer__column ul {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.wa-site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-1);
+  color: var(--ink-2);
+  font-size: var(--text-meta);
+  line-height: var(--leading-label);
+  text-decoration-line: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-site-footer__link:hover {
+    color: var(--ink);
+    text-decoration-line: underline;
+  }
+}
+.wa-site-footer__link:active {
+  color: var(--ink-2);
+}
+
+.wa-site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-block-start: var(--space-12);
+}
+
+.wa-site-footer__legal > p {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-site-footer__legal::before {
+  content: '';
+  flex: 1 0 100%;
+  order: -1;
+  margin-block-end: var(--space-4);
+  border-block-start: var(--bw-hair) solid var(--m-hair, var(--line));
+}
+
+.wa-site-footer__theme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wa-site-footer__theme-label {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+/* The control's track sits on a soft fill on the white band. */
+.wa-site-footer .wa-segmented {
+  background: var(--m-soft, var(--surface-tonal));
+}
+
+/* ThemeControl: three segments, or its native select where they cannot fit. */
+.wa-theme-control {
+  display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.wa-theme-control__select {
+  display: none;
+}
+
+/* A footer narrower than the three segments (320 px at 2x text): the select. */
+@container wa-footer (max-width: 16.75em) {
+  .wa-site-footer__theme,
+  .wa-site-footer .wa-theme-control {
+    flex: 1 1 100%;
+  }
+  .wa-site-footer .wa-theme-control .wa-segmented {
+    display: none;
+  }
+  .wa-site-footer .wa-theme-control__select {
+    display: block;
+    inline-size: 100%;
+  }
+}
+
+@container wa-footer (min-width: 48em) {
+  .wa-site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wa-site-footer__lead {
+    grid-column: 1 / -1;
+  }
+}
+
+@container wa-footer (min-width: 64em) {
+  .wa-site-footer__inner {
+    grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
+  }
+  .wa-site-footer__lead {
+    grid-column: auto;
+    padding-inline-end: var(--space-10);
+  }
+}
+
+/* ---------- App frame (§7.9) ---------- */
+
+.wa-app-root {
+  container: wa-app / inline-size;
+}
+
+.wa-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-block-size: 100dvh;
+}
+
+.wa-app__bar {
+  z-index: var(--z-header);
+  display: flex;
+  /* At a large text scale the row wraps instead of scrolling sideways. */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 3.5rem;
+  padding-inline: var(--gutter);
+  border-block-end: var(--bw-hair) solid var(--line);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(var(--blur-header));
+  backdrop-filter: blur(var(--blur-header));
+}
+
+@media (min-height: 37.5em) {
+  .wa-app__bar {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+.wa-app__menu {
+  --_px: var(--space-3);
+  margin-inline-end: calc(-1 * var(--space-3));
+}
+
+.wa-app__rail {
+  display: none;
+}
+
+.wa-app__main {
+  min-inline-size: 0;
+}
+
+.wa-app__content {
+  max-inline-size: calc(var(--w-content) + 2 * var(--gutter));
+  padding: var(--space-10) var(--gutter) var(--space-24);
+}
+
+.wa-app-nav__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.wa-app-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: max(var(--control-lg), var(--target-min));
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-2);
+  color: var(--ink-2);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-app-nav__link:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+.wa-app-nav__link:active {
+  background: var(--surface-press);
+  color: var(--ink);
+}
+.wa-app-nav__link[aria-current='page'] {
+  background: var(--surface-tonal);
+  color: var(--ink);
+}
+/* The current page's bar: 3 px of ink, inset from the pill's ends so it
+   reads as a mark, not as a border. */
+.wa-app-nav__link[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.wa-app__rail-footer {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.wa-app-nav--sheet .wa-app-nav__link {
+  min-block-size: max(var(--row-min), var(--target-min));
+  font-size: var(--text-title);
+}
+
+.wa-app-nav__end {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+@container wa-app (min-width: 64em) {
+  .wa-app {
+    grid-template-columns: var(--w-rail) minmax(0, 1fr);
+    grid-template-rows: minmax(100dvh, auto);
+  }
+  .wa-app__bar {
+    display: none;
+  }
+  .wa-app__rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 0 var(--space-3) var(--space-4);
+    border-inline-end: var(--bw-hair) solid var(--line);
+  }
+  /* As tall as the site header, so the wordmark keeps its height from the
+     site into the app. */
+  .wa-app__brand--rail {
+    align-self: flex-start;
+    flex: none;
+    block-size: var(--header-h);
+    min-block-size: 0;
+    margin-inline-start: 0;
+    padding-inline: var(--space-3);
+  }
+  .wa-app__rail-end {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: auto;
+    padding-block-start: var(--space-4);
+    border-block-start: var(--bw-hair) solid var(--line);
+  }
+  .wa-app__content {
+    padding: var(--space-16) var(--space-12) var(--space-24);
+  }
+}
+
+@container wa-app (min-width: 64em) {
+  @media (min-height: 37.5em) {
+    .wa-app__rail {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100dvh;
+      overflow-y: auto;
+    }
+  }
+}
+
+/* ---------- Task frame (§9.1) ---------- */
+
+/*
+ * Two modes, chosen by TaskShell from measured heights (so the person's text
+ * scale counts, which a height media query in em would not see):
+ * - Normal flow (default, and whenever the bars would take more than 30% of
+ *   the window): nothing is pinned; the action bar follows the content.
+ * - Fixed bars ([data-task-fixed]): a 100dvh grid; only the main column
+ *   scrolls, between the bars, so nothing focused can sit under them.
+ */
+.wa-task {
+  container: wa-task / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: var(--canvas);
+}
+
+.wa-task[data-task-fixed] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'bar'
+    'main'
+    'actions';
+  block-size: 100dvh;
+  min-block-size: 0;
+}
+.wa-task[data-task-fixed] > .wa-task__bar {
+  grid-area: bar;
+}
+.wa-task[data-task-fixed] > .wa-task__main {
+  grid-area: main;
+  align-items: flex-start;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-4);
+}
+.wa-task[data-task-fixed] > .wa-task__actions {
+  grid-area: actions;
+}
+
+.wa-task__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'brand progress';
+  align-items: center;
+  column-gap: var(--space-4);
+  min-block-size: var(--task-bar-h);
+  padding-inline: var(--gutter);
+  border-block-end: var(--bw-hair) solid var(--line);
+  background: var(--canvas);
+}
+/* Below 48em the ruler takes its own row: 88 (wordmark row 40, ruler row 48). */
+.wa-task__bar[data-ruler] {
+  grid-template-areas:
+    'brand progress'
+    'ruler ruler';
+  min-block-size: 5.5rem;
+}
+
+.wa-task__brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+}
+
+.wa-task__progress {
+  grid-area: progress;
+  position: relative;
+  margin: 0;
+  text-wrap: balance;
+  padding-block: var(--space-2);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+  text-align: end;
+}
+
+/* The short line is for narrow screens only. */
+.wa-task__progress-short {
+  display: none;
+}
+
+.wa-task__ruler {
+  grid-area: ruler;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+}
+
+@container wa-task (max-width: 47.99em) {
+  /* The full line stays the accessible source; the short one is what shows. */
+  .wa-task__progress-full[data-has-short] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .wa-task__progress-short {
+    display: inline;
+  }
+}
+
+@container wa-task (min-width: 48em) {
+  .wa-task__bar,
+  .wa-task__bar[data-ruler] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr);
+    grid-template-areas: 'brand ruler progress';
+    min-block-size: var(--task-bar-h);
+    column-gap: var(--space-6);
+  }
+  .wa-task__ruler {
+    min-block-size: 0;
+    padding-block: var(--space-1);
+  }
+}
+
+.wa-task__main {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  padding: var(--space-6) var(--gutter) var(--space-16);
+}
+
+@container wa-task (min-width: 48em) {
+  .wa-task__main {
+    padding-block-start: var(--space-8);
+  }
+}
+
+.wa-task__column {
+  inline-size: 100%;
+  max-inline-size: var(--w-task);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/* A group, not a footer: it holds Tune's controls, not site information. */
+.wa-task__actions {
+  border-block-start: var(--bw-hair) solid var(--line);
+  background: var(--canvas);
+}
+
+.wa-task__actions-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--task-actions-h);
+  max-inline-size: calc(var(--w-task) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-4) var(--gutter);
+}
+
+/* Words stay whole: "Skip this part" never breaks inside its pill. */
+.wa-task__actions-inner > .wa-btn {
+  white-space: nowrap;
+}
+
+.wa-task__idle {
+  margin: 0 0 0 auto;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+/* Empty until the idle note shows: kept in the tree (it is a live region) but
+   out of the layout, so it never adds a row. */
+.wa-task__idle:not([data-visible]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wa-task__idle[data-visible] {
+  animation: wa-fade-in var(--dur-1) linear;
+}
+
+@container wa-task (max-width: 47.99em) {
+  /* Pause and Skip (or the step's own actions) share the row at equal width,
+     64 tall. If the text scale leaves no room for both labels whole, the
+     second wraps to a row of its own at full width instead of truncating. */
+  .wa-task__actions-inner > .wa-btn {
+    flex: 1 1 0;
+    min-inline-size: max-content;
+  }
+  .wa-task__idle {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+}
+
+/* Only when one label is wider than the whole row (about 2x text on a phone)
+   may its words wrap, so the row never scrolls sideways. */
+@container wa-task (max-width: 12em) {
+  .wa-task__actions-inner > .wa-btn {
+    flex-basis: 100%;
+    min-inline-size: 0;
+    white-space: normal;
+  }
+}
+
+/* ---------- Forced colours ---------- */
+
+@media (forced-colors: active) {
+  .wa-app-nav__link[aria-current='page'] {
+    border-inline-start: 3px solid CanvasText;
+  }
+  .wa-app-nav__link[aria-current='page']::before {
+    display: none;
+  }
+  .wa-skip {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* App page title: the page's h1 at the h2 step of the scale (§7.9, §14 Working density). */
+.wa-page-title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--track-h2);
+}
+
+.wa-page-title:focus {
+  outline: none;
+}

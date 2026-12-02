@@ -1,0 +1,843 @@
+/*
+ * The signed-in app (Working density): documents, not
+ * dashboards. An h1 at the h2 step, sections separated by index rules, hairline
+ * rows. Tokens only; no --accent here (fit values reuse the fit-mark classes).
+ * Breakpoints are container queries on the app frame (wa-app), in em, so they
+ * follow the person's text scale.
+ */
+
+/* ---------- Page ---------- */
+
+.wa-page {
+  display: grid;
+  /* Working density (§14): 48 between sections. */
+  gap: var(--space-12);
+  max-inline-size: 60rem;
+}
+
+.wa-page-head {
+  display: grid;
+  justify-items: start;
+}
+
+.wa-page-head__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-page-head__deck {
+  max-inline-size: var(--w-prose);
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+
+.wa-page-head__actions {
+  margin-block-start: var(--space-8);
+}
+
+.wa-page-head__status {
+  margin-block-start: var(--space-6);
+}
+
+/* Sections carry an index rule; their titles sit a step below the page title. */
+.wa-app-section-head .wa-section-head__title {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--track-h3);
+}
+
+.wa-app-section > .wa-section-head,
+.wa-app-section__head {
+  margin-block-end: var(--space-6);
+}
+
+/* A section-wide action: under the header, or at its end on wide pages. */
+.wa-app-section__head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.wa-app-section__head > .wa-section-head {
+  margin: 0;
+}
+
+@container wa-app (min-width: 56em) {
+  .wa-app-section__head > * {
+    grid-area: 1 / 1;
+  }
+  .wa-app-section__action {
+    justify-self: end;
+    align-self: end;
+  }
+}
+
+/* Under the header, the action's label sits on the text edge, not its end. */
+@container wa-app (max-width: 55.99em) {
+  .wa-app-section__action .wa-btn--flush-end {
+    margin-inline: calc(-1 * var(--_px)) 0;
+  }
+}
+
+.wa-app-section__body {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.wa-app-prose {
+  max-inline-size: var(--w-prose);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.wa-app-prose > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.wa-app-meta {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+/* ---------- Hairline rows ---------- */
+
+.wa-rows {
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.wa-rows > li,
+.wa-rows > form,
+.wa-rows > .wa-row {
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+
+.wa-row__tag {
+  font-weight: var(--weight-regular);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.wa-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  min-block-size: max(var(--row-min), var(--target-min));
+  padding-block: var(--space-4);
+}
+
+.wa-row__label {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.wa-row__detail {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@container wa-app (min-width: 40em) {
+  .wa-row--split {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .wa-row--split > .wa-row__actions {
+    justify-content: flex-end;
+  }
+}
+
+/*
+ * A settings row: label · value on one line, its action at the end. The
+ * action opens an editor in place, under the row, on the same text edge.
+ */
+/*
+ * A row whose action is one ghost word ([Change], [Remove], [Reset]): it stays
+ * at the end of the row at every width, on the right text edge (flush="end").
+ */
+.wa-row--end-action {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.wa-row--end-action > .wa-row__actions {
+  justify-content: flex-end;
+}
+
+/* Rows whose control is the tallest thing in them: the control sets the height. */
+.wa-row--compact {
+  padding-block: var(--space-2);
+}
+
+/* Label and value stack on a narrow page: the row needs its own padding. */
+.wa-setting-row {
+  padding-block: var(--space-3);
+}
+
+.wa-setting-row__text {
+  display: grid;
+  gap: var(--space-0-5) var(--space-6);
+  min-inline-size: 0;
+}
+
+.wa-setting-row__label,
+.wa-setting-row__value {
+  margin: 0;
+}
+
+.wa-setting-row__value {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.wa-setting-row__note .wa-app-form__done {
+  margin-block-start: var(--space-1);
+}
+
+.wa-setting-row__editor {
+  grid-column: 1 / -1;
+  padding-block: var(--space-2) var(--space-4);
+}
+
+.wa-setting-row__editor:focus {
+  outline: none;
+}
+
+@container wa-app (min-width: 40em) {
+  /* One line: the 56 px row minimum sets the height. */
+  .wa-setting-row {
+    padding-block: 0;
+  }
+  .wa-setting-row__text {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .wa-setting-row__note,
+  .wa-setting-row__text > .wa-reason {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Your fit (§9.4): head beside a live preview ---------- */
+
+/* Rows are @webable/ui's FitRow (Working density); this is only the page. */
+.wa-fit-top {
+  display: grid;
+  gap: var(--space-10);
+}
+
+/* Below 48em the preview moves under the Reading rows. */
+.wa-fit-top__preview {
+  display: none;
+  min-inline-size: 0;
+}
+
+.wa-fit-preview-narrow {
+  min-inline-size: 0;
+}
+
+@container wa-app (min-width: 48em) {
+  .wa-fit-top__preview {
+    display: block;
+  }
+  .wa-fit-preview-narrow {
+    display: none;
+  }
+}
+
+@container wa-app (min-width: 64em) {
+  .wa-fit-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    align-items: start;
+  }
+}
+
+/*
+ * Fit rows on a narrow page keep @webable/ui's stacked layout (text, then the
+ * value with Adjust at its end, as in Tune), a little tighter: the app lists
+ * ten rows. The value sets the height of its line: the ghost Adjust keeps its
+ * full target but lets its pill run into the row's gap and padding, which are
+ * wider than that overhang, so it never reaches the hairline or the text.
+ */
+@container wa-fitrow (max-width: 39.99em) {
+  .wa-fitrow--working .wa-fitrow__main {
+    row-gap: var(--space-2);
+    padding-block: var(--space-4);
+  }
+  .wa-fitrow--working.wa-fitrow--same .wa-fitrow__main {
+    padding-block: var(--space-3);
+  }
+  .wa-fitrow--working .wa-fitrow__action {
+    margin-block: calc(-1 * var(--space-2));
+  }
+}
+
+/*
+ * The fit's own value, a click away when WebAble learned another: [Use 18 px]
+ * follows the source line, or starts the next line on the text edge when the
+ * line is full (it never splits the words before it).
+ */
+.wa-fitrow__source:has(.wa-fit-learned__use) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+/* ---------- History ---------- */
+
+.wa-history {
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.wa-history__item {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+
+.wa-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.wa-history__title {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+}
+
+.wa-history__source {
+  font-weight: var(--weight-regular);
+  color: var(--ink-2);
+}
+
+.wa-history__date {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-history__changes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.wa-history__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-ui);
+}
+
+.wa-history__change-label {
+  min-inline-size: 8rem;
+  color: var(--ink);
+}
+
+.wa-history__use {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.wa-history__panel {
+  --_bleed: min(var(--space-5), var(--gutter));
+  display: grid;
+  gap: var(--space-4);
+  justify-self: stretch;
+  margin-inline: calc(-1 * var(--_bleed));
+  padding: var(--space-5) var(--_bleed);
+  border-radius: var(--radius-3);
+  background: var(--surface-tonal);
+}
+
+.wa-history__panel-lead {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+}
+
+/* ---------- Notes (neutral, never an alarm): one step to take ---------- */
+
+.wa-app-note {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  max-inline-size: 44rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-3);
+  background: var(--surface-tonal);
+  color: var(--ink);
+}
+
+.wa-app-note__title {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+}
+
+.wa-app-note__text {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink-2);
+}
+
+.wa-app-note__action {
+  margin-block-start: var(--space-3);
+}
+
+/* One line and its action ("You have an unsaved fit from Sep 28. [Save it]"). */
+.wa-app-sync-note {
+  margin-block-end: var(--space-10);
+}
+
+.wa-app-note--row {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.wa-app-note--row .wa-app-note__text {
+  color: var(--ink);
+}
+
+.wa-app-note--row .wa-app-note__action {
+  margin: 0;
+}
+
+@container wa-app (min-width: 40em) {
+  .wa-app-note--row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* ---------- This-browser status line ---------- */
+
+.wa-browser-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: var(--target-min);
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-browser-status__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+}
+
+/* ---------- Changes ---------- */
+
+.wa-changes-summary {
+  display: grid;
+  gap: var(--space-1);
+  max-inline-size: var(--w-prose);
+}
+
+.wa-changes-summary__sentence {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+
+/* One hairline table: numerals tabular and right-aligned. */
+.wa-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.wa-table th,
+.wa-table td {
+  padding-block: var(--space-3);
+  border-block-end: var(--bw-hair) solid var(--line);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.wa-table thead th {
+  padding-block-start: 0;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+.wa-table tbody th {
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+}
+
+.wa-table .wa-table__num {
+  padding-inline-start: var(--space-6);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wa-table td.wa-table__zero {
+  color: var(--ink-3);
+}
+
+/* The table where it fits; one line per kind of change below 40em. */
+.wa-activity__table {
+  display: none;
+}
+
+@container wa-app (min-width: 40em) {
+  .wa-activity__table {
+    display: table;
+  }
+  .wa-activity__list {
+    display: none;
+  }
+}
+
+.wa-activity__list .wa-row {
+  gap: var(--space-0-5);
+  padding-block: var(--space-3);
+}
+
+.wa-activity__list .wa-row__detail {
+  margin: 0;
+}
+
+/* What WebAble has learned: one row each, undoable. */
+.wa-learned__text {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.wa-learned__text > p {
+  margin: 0;
+}
+
+.wa-learned__detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+/* ---------- Sites ---------- */
+
+.wa-lock-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.wa-lock-line > .wa-icon {
+  color: var(--ink-2);
+}
+
+.wa-sites:focus {
+  outline: none;
+}
+
+.wa-site-row {
+  padding-block-end: var(--space-3);
+}
+
+.wa-site-row__head {
+  min-block-size: 0;
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.wa-site-row__domain {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wa-site-row__head .wa-row__detail {
+  margin: 0;
+}
+
+/* What a site keeps: one row each, on the same text edge, hairlines between. */
+.wa-site-row__prefs {
+  margin: 0;
+  padding: 0;
+}
+
+.wa-site-pref {
+  min-block-size: 0;
+  padding-block: var(--space-1);
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.wa-site-pref__label {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--ink);
+}
+
+.wa-site-pref__hint {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--ink-2);
+}
+
+/* ---------- Receipts ("What was sent") ---------- */
+
+.wa-receipt {
+  padding-block: var(--space-4) var(--space-2);
+}
+
+/* The row's own hairline is enough: the disclosure inside draws none. */
+.wa-receipt .wa-disclosure {
+  border-block: 0;
+}
+
+.wa-receipt__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.wa-payload {
+  max-block-size: 24rem;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  border: var(--bw-hair) solid var(--line);
+  border-radius: var(--radius-2);
+  background: var(--surface-tonal);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: var(--weight-mono);
+  line-height: var(--leading-mono);
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.wa-payload:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- Facts (exactly what is sent, what is not) ---------- */
+
+.wa-consents {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.wa-consent {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.wa-facts {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 44rem;
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.wa-facts__row {
+  display: grid;
+  gap: var(--space-0-5);
+}
+
+.wa-facts dt {
+  font-weight: var(--weight-medium);
+}
+
+.wa-facts dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+@container wa-app (min-width: 48em) {
+  .wa-facts__row {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0 var(--space-6);
+  }
+}
+
+/* ---------- Forms in the app ---------- */
+
+.wa-app-form {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--w-form);
+}
+
+.wa-app-form__done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-ui);
+  color: var(--ink);
+}
+
+.wa-inline-toggle {
+  justify-self: start;
+}
+
+/* ---------- Danger zone ---------- */
+
+.wa-danger-row {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+
+.wa-danger-row:first-child,
+:not(.wa-danger-row) + .wa-danger-row {
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+/* After a list of rows, one hairline is enough; space sets the rows apart. */
+.wa-rows + .wa-danger-row {
+  border-block-start: 0;
+  margin-block-start: var(--space-12);
+}
+
+/* An action inside a sentence ("Download your data"): a button that reads as a link. */
+.wa-link-button {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+@container wa-app (min-width: 48em) {
+  .wa-danger-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* ---------- Loading ---------- */
+
+.wa-loading {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.wa-loading__bar {
+  display: block;
+  block-size: 1rem;
+  border-radius: var(--radius-1);
+  background: var(--surface-tonal);
+}
+
+.wa-loading__bar--title {
+  inline-size: min(14rem, 60%);
+  block-size: 2rem;
+}
+
+.wa-loading__bar--line {
+  inline-size: min(32rem, 90%);
+}
+
+.wa-loading__rows {
+  display: grid;
+  border-block-start: var(--bw-hair) solid var(--line);
+}
+
+.wa-loading__rows > span {
+  display: block;
+  block-size: 4.5rem;
+  border-block-end: var(--bw-hair) solid var(--line);
+}
+
+@media (forced-colors: active) {
+  .wa-app-note {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Button rows inside a hairline row go full width with the row below 30em. */
+@media (max-width: 29.99em) {
+  .wa-row__actions > .wa-actions {
+    inline-size: 100%;
+  }
+}
+
+/*
+ * With the rail showing (≥64em), toasts centre on the page's content, not on
+ * the whole window. (A media query: the region sits outside the app's
+ * container; at a larger text scale the rail appears a little later.)
+ */
+@media (min-width: 64em) {
+  body:has(.wa-app-root) .wa-toast-region--site {
+    inset-inline-start: calc(var(--w-rail) + var(--space-4));
+  }
+}
