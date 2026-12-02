@@ -62,7 +62,7 @@ export function rulerGeometry(
 const pct = (fraction: number) => `${(fraction * 100).toFixed(3)}%`;
 
 /**
- * The calibration progress ruler (design-final §9.3): the fit mark stretched into a
+ * The calibration progress ruler: the fit mark stretched into a
  * track. Done is a 2 px ink line; upcoming is 1 px line-strong; the current section
  * shows one sub-tick per task and a 12 px ink dot. The graphic is `aria-hidden`; an
  * ordered list with `aria-current="step"` backs it. It is never accent and never

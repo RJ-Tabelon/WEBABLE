@@ -38,7 +38,7 @@ const useIsoLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
- * Disclosure row (design-final §7.12). A `<button aria-expanded aria-controls>`
+ * Disclosure row. A `<button aria-expanded aria-controls>`
  * whose panel uses `hidden="until-found"`, so find-in-page reaches collapsed text
  * and opens it. Height animates over `--dur-expand` (0 under reduced motion).
  * Never used for Help, contact, or the first view of "What changed".

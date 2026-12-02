@@ -34,7 +34,7 @@ export interface FitRowProps {
 }
 
 /**
- * One row of "Your fit" (design-final §9.4), shared by Tune and the app.
+ * One row of "Your fit", shared by Tune and the app.
  *
  * Grid: label, sentence and source | value | action; the editor spans the full
  * width below. Below a 48em row width the value and action move under the text.

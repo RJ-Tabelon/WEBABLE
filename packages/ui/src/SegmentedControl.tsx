@@ -43,7 +43,7 @@ const useIsoLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
- * Segmented control (design-final §7.5) with radio-group semantics and a roving
+ * Segmented control with radio-group semantics and a roving
  * tabindex: arrow keys move the selection, Home and End jump to the ends, Tab
  * leaves the group. The raised indicator slides over `--dur-2` and jumps under
  * reduced motion.

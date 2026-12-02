@@ -36,7 +36,7 @@ export interface TooltipProps {
 const KEEP_AFTER_FOCUS_MS = 400;
 
 /**
- * Tooltip (design-final §7.15): inverse surface, meta text, offset 8, no arrow.
+ * Tooltip: inverse surface, meta text, offset 8, no arrow.
  * Appears after 500 ms on hover and immediately on keyboard focus, stays while the
  * pointer is over it, and Esc dismisses it (WCAG 1.4.13). Never shown for touch.
  */

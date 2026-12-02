@@ -19,7 +19,7 @@ export interface SectionHeaderProps {
 }
 
 /**
- * Section header with the index rule (design-final §7.11): a hairline whose first
+ * Section header with the index rule: a hairline whose first
  * 24 px is a 2 px ink segment (the fit mark's tick), then eyebrow, heading and deck.
  * Left-aligned on the page's one text edge. The optional link sits on the
  * eyebrow's baseline at 48em and wider, and after the deck below that.

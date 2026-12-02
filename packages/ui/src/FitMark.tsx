@@ -106,7 +106,7 @@ function FitVisual({
 }
 
 /**
- * Fit mark, component form (design-final §7.20): the before value in secondary
+ * Fit mark, component form: the before value in secondary
  * ink, the SVG fit arrow, the after value in fern at 540, then the unit.
  * Screen readers hear "13 to 18 pixels". For "Your fit" rows use `FitValue`,
  * which also covers floors, words and unchanged values.

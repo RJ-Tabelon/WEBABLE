@@ -39,7 +39,7 @@ export interface FitValueProps {
 const SAME_TEXT = 'As the site made it';
 
 /**
- * The value column of a fit row (design-final §7.20, §9.4).
+ * The value column of a fit row.
  *
  * - `change`: Mono; before in secondary ink, the fit arrow, after in fern at
  *   540, the unit in WebAble Sans at 0.6em, 0.15em after the number. The

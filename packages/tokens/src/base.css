@@ -56,7 +56,7 @@ h4 {
   text-wrap: balance;
 }
 
-/* Default heading scale (design-final §5.1). Components set their own sizes. */
+/* Default heading scale. Components set their own sizes. */
 h1 {
   font-size: var(--text-h1);
   line-height: var(--leading-h1);

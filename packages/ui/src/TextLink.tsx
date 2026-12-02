@@ -22,7 +22,7 @@ export interface TextLinkProps extends Omit<
 }
 
 /**
- * Ink, underlined link (design-final §7.2). Links inside secondary text stay ink.
+ * Ink, underlined link. Links inside secondary text stay ink.
  * There is no disabled state: remove the link and say why instead.
  */
 export function TextLink({

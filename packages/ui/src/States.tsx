@@ -18,7 +18,7 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-/** Empty state (design-final §7.18): a 48 px mark in line-strong, a title, one sentence, one action. */
+/** Empty state: a 48 px mark in line-strong, a title, one sentence, one action. */
 export function EmptyState({
   title,
   children,
@@ -60,7 +60,7 @@ export interface ErrorPanelProps {
 }
 
 /**
- * Error panel (design-final §7.18): danger tint, radius 12, a triangle glyph.
+ * Error panel: danger tint, radius 12, a triangle glyph.
  * A verifier rollback is not an error: show it as a neutral "undone" row instead.
  */
 export function ErrorPanel({
@@ -102,7 +102,7 @@ export interface KbdProps {
   className?: string;
 }
 
-/** Keyboard hint (design-final §7.19): Mono 15 on tonal, 1 px hairline, radius 4. */
+/** Keyboard hint: Mono 15 on tonal, 1 px hairline, radius 4. */
 export function Kbd({ children, className }: KbdProps) {
   return <kbd className={cx('wa-kbd', className)}>{children}</kbd>;
 }

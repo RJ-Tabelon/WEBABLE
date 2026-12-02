@@ -48,7 +48,7 @@ export interface SwitchRowProps extends NativeButtonProps {
 }
 
 /**
- * Switch row (design-final §7.3). The whole row is one `<button role="switch">`,
+ * Switch row. The whole row is one `<button role="switch">`,
  * so the label, the state word and the track are one target of at least 56 px.
  */
 export function SwitchRow({

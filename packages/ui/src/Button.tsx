@@ -93,7 +93,7 @@ function renderIcon(icon: IconName | ReactElement | undefined, size: IconSize) {
   return <Icon name={icon as IconName} size={size} />;
 }
 
-/** Pill button (design-final §7.1). Renders a `<button>`, or an `<a>` when `href` is set. */
+/** Pill button. Renders a `<button>`, or an `<a>` when `href` is set. */
 export function Button(props: ButtonProps) {
   const {
     variant = 'secondary',

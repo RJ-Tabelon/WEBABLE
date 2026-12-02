@@ -24,7 +24,7 @@ export interface CheckboxProps {
 }
 
 /**
- * Checkbox (design-final §7.4): a 20 px box with a 2 px line-strong edge; checked
+ * Checkbox: a 20 px box with a 2 px line-strong edge; checked
  * fills with ink and shows a 14 px check. Built on React Aria for native semantics.
  */
 export function Checkbox({

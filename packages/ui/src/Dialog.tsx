@@ -166,7 +166,7 @@ function OverlayShell({
 export type DialogProps = OverlayBaseProps;
 
 /**
- * Modal (design-final §7.16): only for irreversible or global actions, never for
+ * Modal: only for irreversible or global actions, never for
  * offers. Radius 20, scrim without blur. Below 48em it presents as a bottom sheet.
  * Destructive verbs are explicit: [Delete my data] filled danger, [Keep my data] secondary.
  */
@@ -182,7 +182,7 @@ export interface SheetProps extends OverlayBaseProps {
 }
 
 /**
- * Sheet (design-final §7.16, §7.8): a bottom sheet, or a full-screen menu sheet
+ * Sheet: a bottom sheet, or a full-screen menu sheet
  * with a 48 px Close at the top right. No drag handle is needed.
  */
 export function Sheet({
