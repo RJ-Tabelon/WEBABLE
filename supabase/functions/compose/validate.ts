@@ -1,4 +1,4 @@
-// Validation for `compose`, both directions.
+// Validation for `compose`, both directions (docs/10 §6).
 //
 // In: schema version, the strict wire schema, then a server-side re-check of
 // every label word against VOCAB_V1 and of the record rule (no words on text

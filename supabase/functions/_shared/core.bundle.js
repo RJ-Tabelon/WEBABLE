@@ -15999,7 +15999,7 @@ var OP_CATALOG = {
     /**
      * Effective px for running text (CSS px at 100% page zoom, the unit Tune
      * measures in). With a page scale the engine aims at level / zoom CSS px,
-     * so the person sees the level.
+     * so the person sees the level (docs/10 §5.2).
      */
     levels: [14, 16, 18, 21, 24, 28, 32, 40, 48],
     unit: 'px',

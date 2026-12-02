@@ -1,4 +1,4 @@
-// Contribution-bounding tag for product-learning reports.
+// Contribution-bounding tag for product-learning reports (personalization.md 14.2).
 //
 //   period salt = HMAC-SHA256(INGEST_TAG_SECRET, "webable/ingest-salt/v1/" + windowId)
 //   tag         = HMAC-SHA256(period salt, userId)

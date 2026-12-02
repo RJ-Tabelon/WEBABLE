@@ -119,7 +119,7 @@ export function compact(
 }
 
 // ---------------------------------------------------------------------------
-// Opt-in product learning report.
+// Opt-in product learning report (personalization.md 13.3, 14.2).
 // ---------------------------------------------------------------------------
 
 /** Most outcome cells one report may carry (contribution bounding). */

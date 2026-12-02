@@ -1,4 +1,4 @@
-// Planner configuration for `compose`.
+// Planner configuration for `compose` (docs/10 §6).
 //
 //   OPENAI_API_KEY    OpenAI key, read once per isolate. Absent -> every call answers
 //                     200 { ok: false, degraded: 'unconfigured' } (Fit view keeps the

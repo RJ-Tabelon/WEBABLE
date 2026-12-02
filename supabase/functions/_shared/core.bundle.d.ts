@@ -335,7 +335,7 @@ export declare function callJev(
 ): Promise<JevResult>;
 
 // ---------------------------------------------------------------------------
-// Layout planning: skeleton/wire.ts, compose/{spec,wire,prompt}.ts,
+// Layout planning (docs/10 §6): skeleton/wire.ts, compose/{spec,wire,prompt}.ts,
 // skeleton/outline.ts
 // ---------------------------------------------------------------------------
 
@@ -676,7 +676,7 @@ export type FieldRole =
 
 export type FieldShow = 'always' | 'on_expand' | 'hide';
 
-/** The card template a collection's records share. */
+/** The card template a collection's records share (docs/12 §6.2). */
 export type CardStyle =
   'tile' | 'media' | 'story' | 'row' | 'message' | 'person' | 'chip' | 'link';
 
@@ -709,7 +709,7 @@ export interface SpecCollection {
   fields: SpecField[];
 }
 
-/** What a page is: enums and ids only, no free text. */
+/** What a page is: enums and ids only, no free text (docs/10 §4.1). */
 export interface PageSpec {
   v: 1;
   page_type: PageType;
@@ -889,7 +889,7 @@ export declare function createMockJevFetch(
 ): typeof fetch;
 
 // ---------------------------------------------------------------------------
-// Opt-in product learning report
+// Opt-in product learning report (personalization.md 13.3)
 // ---------------------------------------------------------------------------
 
 export type OpId =
