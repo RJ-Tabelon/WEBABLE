@@ -1,4 +1,4 @@
-// OpenAI Responses API client for the layout planner.
+// OpenAI Responses API client for the layout planner (docs/10 §6).
 //
 // One non-streaming POST per model, under one deadline that covers the whole
 // exchange. The body comes from core's plannerRequestBody: the constant

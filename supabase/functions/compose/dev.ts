@@ -1,4 +1,4 @@
-// The local dev planner's request gate (scripts/dev-compose.ts).
+// The local dev planner's request gate (docs/10 §8; scripts/dev-compose.ts).
 // Never deployed: only the dev server and its tests import it.
 //
 // The dev server holds a real OpenAI key and skips Supabase, so it must not

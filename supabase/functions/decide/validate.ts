@@ -1,5 +1,5 @@
 // Request validation for `decide`: catalog version, strict schema, then a
-// server-side re-check of every word against VOCAB_V1.
+// server-side re-check of every word against VOCAB_V1 (ai-architecture.md 3.2.3).
 // A modified client therefore cannot use the proxy to send free text: the only
 // strings that reach Jev are enum values and words from the public vocabulary.
 //

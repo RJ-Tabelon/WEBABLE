@@ -1,4 +1,4 @@
--- WebAble v2: consent and quota for layout planning.
+-- WebAble v2 (docs/10 §6, §8): consent and quota for layout planning.
 --   1. accounts.ai_layout: opt-in to sending a page outline to OpenAI (off by
 --      default). Separate from cloud_analysis because the recipient differs.
 --   2. consume_compose_quota: the planner costs ~100x a Jev call, so it has

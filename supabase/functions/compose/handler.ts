@@ -1,4 +1,4 @@
-// compose: the layout planner proxy between the extension and OpenAI.
+// compose: the layout planner proxy between the extension and OpenAI (docs/10 §6, §8).
 //
 // The extension's service worker sends a wire skeleton (enums, ids, rounded
 // boxes and public-vocabulary words; never page text) after the person opened

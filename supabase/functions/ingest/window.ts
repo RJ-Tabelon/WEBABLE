@@ -1,4 +1,4 @@
-// Aggregation windows for opt-in product learning.
+// Aggregation windows for opt-in product learning (personalization.md 13.3, 14).
 //
 // A window is 4 ISO weeks, named `YYYY-Www/4` after its ISO week-year and its
 // first ISO week. Windows start at weeks 1, 5, 9, ..., 45 and 49; the last one

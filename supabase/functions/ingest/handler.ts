@@ -1,4 +1,4 @@
-// ingest: opt-in product learning. Off by default.
+// ingest: opt-in product learning (personalization.md 13.3, 14.2). Off by default.
 //
 // A device that opted in ("Help improve WebAble's starting suggestions",
 // accounts.product_learning) sends at most one AggReport per 4-week window:
@@ -39,13 +39,13 @@ import { ingestTag, usableSecret } from './tag.ts';
 import { checkWindow, windowAt } from './window.ts';
 
 export const MAX_BODY_BYTES = 4 * 1024;
-/** One report per account per window. */
+/** One report per account per window (personalization.md 14.2 step 4). */
 export const REPORTS_PER_WINDOW = 1;
 /** A finished window still accepts its report for this long. */
 export const GRACE_MS = 7 * 86_400_000;
 /** Device clocks may run this far ahead at a window boundary. */
 export const CLOCK_SKEW_MS = 15 * 60_000;
-/** Aggregates are kept 13 months. */
+/** Aggregates are kept 13 months (personalization.md 14.3). */
 export const RETENTION_MS = 396 * 86_400_000;
 export const STORE_DEADLINE_MS = 6_000;
 

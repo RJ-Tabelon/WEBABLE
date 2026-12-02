@@ -1,5 +1,5 @@
 // decide: the page-analysis proxy between the extension and Jev
-//.
+// (ai-architecture.md 3.1-3.3, 4.4, 7, 9).
 //
 // The extension's service worker sends vocabulary-filtered page structure; this
 // function checks who is asking and whether they consented, re-validates every
@@ -52,7 +52,7 @@ import {
 import type { JevConfig } from './config.ts';
 import { validateDecideRequest } from './validate.ts';
 
-/** extension -> function body cap. */
+/** extension -> function body cap (ai-architecture.md 3.2.4). */
 export const MAX_BODY_BYTES = 16 * 1024;
 /** Sent with a quota denial; the per-minute window is the common case. */
 export const QUOTA_RETRY_AFTER_MS = 60_000;
