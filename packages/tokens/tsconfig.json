@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.json",
-  "compilerOptions": { "composite": false, "target": "ES2022" },
+  "compilerOptions": { "target": "ES2022", "lib": ["ES2023", "DOM"] },
   "include": ["src"]
 }
